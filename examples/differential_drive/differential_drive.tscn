@@ -1,0 +1,83 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://examples/differential_drive/differential_drive.gd" id="1_demo"]
+[ext_resource type="Script" path="res://simulator/core/simulation_kernel.gd" id="2_kernel"]
+[ext_resource type="PackedScene" path="res://simulator/robots/differential_drive_robot.tscn" id="3_robot"]
+
+[sub_resource type="Environment" id="Environment_world"]
+background_mode = 1
+background_color = Color(0.035, 0.047, 0.071, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.55, 0.62, 0.75, 1)
+ambient_light_energy = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Material_floor"]
+albedo_color = Color(0.16, 0.19, 0.24, 1)
+roughness = 0.92
+
+[sub_resource type="PlaneMesh" id="Mesh_floor"]
+material = SubResource("Material_floor")
+size = Vector2(16, 16)
+
+[sub_resource type="BoxShape3D" id="Shape_floor"]
+size = Vector3(16, 0.1, 16)
+
+[sub_resource type="StandardMaterial3D" id="Material_obstacle"]
+albedo_color = Color(0.84, 0.35, 0.12, 1)
+roughness = 0.68
+
+[sub_resource type="BoxMesh" id="Mesh_obstacle"]
+material = SubResource("Material_obstacle")
+size = Vector3(0.8, 0.8, 0.8)
+
+[sub_resource type="BoxShape3D" id="Shape_obstacle"]
+size = Vector3(0.8, 0.8, 0.8)
+
+[node name="DifferentialDriveDemo" type="Node3D"]
+script = ExtResource("1_demo")
+
+[node name="SimulationKernel" type="Node" parent="."]
+process_physics_priority = -100
+script = ExtResource("2_kernel")
+auto_initialize = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_world")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -25, 0)
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("Mesh_floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+position = Vector3(0, -0.05, 0)
+shape = SubResource("Shape_floor")
+
+[node name="ObstacleLeft" type="StaticBody3D" parent="."]
+position = Vector3(-1.6, 0.4, -1.6)
+
+[node name="Mesh" type="MeshInstance3D" parent="ObstacleLeft"]
+mesh = SubResource("Mesh_obstacle")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ObstacleLeft"]
+shape = SubResource("Shape_obstacle")
+
+[node name="ObstacleRight" type="StaticBody3D" parent="."]
+position = Vector3(1.6, 0.4, -2.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="ObstacleRight"]
+mesh = SubResource("Mesh_obstacle")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ObstacleRight"]
+shape = SubResource("Shape_obstacle")
+
+[node name="DifferentialDriveRobot" parent="." instance=ExtResource("3_robot")]
+position = Vector3(0, 0.24, 1)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.894427, 0.447214, 0, -0.447214, 0.894427, 5, 4, 7)
+current = true

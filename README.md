@@ -1,10 +1,11 @@
 # Robo Sim
 
 Robo Sim is an early-stage, lightweight robotics simulator built with Godot.
-The current simulation kernel provides fixed-step simulation time, lifecycle
-controls, stable entity identifiers, reset support, structured logging, and
-bounded headless execution. Robot simulation, sensors, URDF import, and ROS 2
-integration are intentionally not implemented yet.
+The simulator currently provides a fixed-step kernel and a native
+differential-drive `RigidBody3D` with limited wheel-velocity actuators,
+programmatic and keyboard control, reset support, and repeatable headless motion
+tests. Sensors, URDF import, and ROS 2 integration are intentionally not
+implemented yet.
 
 ## Requirements
 
@@ -41,6 +42,16 @@ Use `--help` for all simulator options. In the graphical example, **Space**
 pauses/resumes, **N** single-steps while paused, **R** resets, and **S** starts
 after a reset.
 
+Run the differential-drive obstacle demonstration:
+
+```bash
+godot --path . res://examples/differential_drive/differential_drive.tscn
+```
+
+Drive with **W/S** or the up/down arrows and rotate with **A/D** or the
+left/right arrows. The robot can also be controlled in GDScript with
+`set_twist_command(linear_velocity, angular_velocity)`.
+
 ## Verify
 
 Set `GODOT_BIN` if the executable is not named `godot` or `godot4`, then run:
@@ -54,8 +65,9 @@ See [Development](docs/development.md) for setup and troubleshooting, and
 
 ## Project status
 
-Phase 1 establishes the simulation kernel without adding robot behavior. See
-[Simulation kernel](docs/simulation-kernel.md) for its contracts and
+Phase 2 adds the first native robot. See
+[Differential drive](docs/differential-drive.md) for its configuration and
+control contract, [Simulation kernel](docs/simulation-kernel.md) for timing, and
 [Known limitations](docs/known-limitations.md) for intentionally deferred
 features.
 

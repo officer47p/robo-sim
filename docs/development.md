@@ -40,8 +40,10 @@ The command fails fast and performs:
 
 1. Engine version validation.
 2. Project import and GDScript static parsing.
-3. Foundation unit tests.
-4. Main-scene headless smoke testing with a bounded exit.
+3. Foundation, simulation-kernel, CLI, and differential-drive unit tests.
+4. Bounded real-time and fast simulation checks.
+5. Main-scene headless smoke testing with a bounded exit.
+6. A two-cycle Jolt differential-drive motion smoke test.
 
 The GDScript warning policy is configured in `project.godot`. Formatting is
 configured in `.editorconfig`: GDScript uses tabs, structured data and shell
@@ -97,6 +99,26 @@ ROBO_SIM_COMPLETE steps=1000 simulation_time=10.000000000 fixed_delta=0.01000000
 ```
 
 Invalid arguments fail before simulation begins and exit with status 2.
+
+### Differential-drive example
+
+Launch the obstacle demonstration directly:
+
+```bash
+godot --path . res://examples/differential_drive/differential_drive.tscn
+```
+
+Run its bounded headless acceptance scenario:
+
+```bash
+godot --headless --path . \
+  res://examples/differential_drive/differential_drive.tscn \
+  -- --robot-smoke-test
+```
+
+The acceptance scenario performs forward, reverse, rotate, and stop commands,
+resets the simulation, repeats the sequence, checks motion tolerances, and
+emits `ROBOT_SMOKE_TEST_OK`.
 
 ## CI
 
