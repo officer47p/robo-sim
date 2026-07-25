@@ -1,10 +1,10 @@
 # Robo Sim
 
 Robo Sim is an early-stage, lightweight robotics simulator built with Godot.
-The current Phase 0 foundation provides a runnable empty world, headless smoke
-testing, automated checks, and architecture documentation. Robot simulation,
-sensors, URDF import, and ROS 2 integration are intentionally not implemented
-yet.
+The current simulation kernel provides fixed-step simulation time, lifecycle
+controls, stable entity identifiers, reset support, structured logging, and
+bounded headless execution. Robot simulation, sensors, URDF import, and ROS 2
+integration are intentionally not implemented yet.
 
 ## Requirements
 
@@ -31,6 +31,16 @@ godot --headless --path . -- --smoke-test
 
 The process exits successfully after the main scene has completed two frames.
 
+Run an exact number of fixed simulation steps:
+
+```bash
+godot --headless --path . -- --steps 500 --fixed-dt 0.01 --mode fast
+```
+
+Use `--help` for all simulator options. In the graphical example, **Space**
+pauses/resumes, **N** single-steps while paused, **R** resets, and **S** starts
+after a reset.
+
 ## Verify
 
 Set `GODOT_BIN` if the executable is not named `godot` or `godot4`, then run:
@@ -44,9 +54,10 @@ See [Development](docs/development.md) for setup and troubleshooting, and
 
 ## Project status
 
-Phase 0 establishes repository and quality foundations only. See
-[Known limitations](docs/known-limitations.md) for the intentionally deferred
-robotics features.
+Phase 1 establishes the simulation kernel without adding robot behavior. See
+[Simulation kernel](docs/simulation-kernel.md) for its contracts and
+[Known limitations](docs/known-limitations.md) for intentionally deferred
+features.
 
 ## License
 

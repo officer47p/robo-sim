@@ -37,9 +37,9 @@ examples / scenarios
 
 ### Core
 
-`simulator/core/` will own simulation lifecycle, fixed-step time, entity
-identity, and structured logging. It must not depend on robot types, sensors,
-rendering, or ROS 2.
+`simulator/core/` owns simulation lifecycle, fixed-step time, entity identity,
+structured logging, and CLI parsing. It does not depend on robot types,
+sensors, rendering, or ROS 2.
 
 ### Robots
 
@@ -70,16 +70,26 @@ Imported visual and collision geometry will remain separate.
 
 ## Runtime lifecycle
 
-Phase 0 only supplies the composition root: the empty-world main scene. The
-planned lifecycle is:
+The empty-world main scene is the composition root. The implemented lifecycle
+is:
 
 1. Load and validate configuration.
-2. Initialize the core and register entities in a stable order.
+2. Initialize the core, capture reset state, and register entities in sorted
+   scene-path order.
 3. Run zero or more fixed simulation steps.
 4. Publish state produced by each completed step.
 5. Shut down transports and simulator services cleanly.
 
-The exact lifecycle API and fixed-step behavior are Phase 1 decisions.
+Simulation time is derived from an integer step count rather than accumulated
+floating-point additions. Real-time mode aligns Godot's physics tick rate with
+the configured fixed timestep. Fast mode can execute multiple logical steps per
+engine tick, while bounded fast runs execute synchronously.
+
+Nodes join the `simulation_participant` group to receive ordered initialize,
+before-step, after-step, reset, and shutdown callbacks. Nodes in the
+`simulator_entity` group receive deterministic identifiers and have supported
+initial state captured for reset. See [Simulation kernel](simulation-kernel.md)
+for the public contract.
 
 ## Testing strategy
 
@@ -106,6 +116,7 @@ tools/                   developer and CI commands
 ## Decisions
 
 - [ADR-0001: Use Godot 4.6 and Jolt](adr/0001-use-godot-and-jolt.md)
+- [ADR-0002: Use a step-count-based simulation kernel](adr/0002-simulation-kernel-timing.md)
 
 New decisions that materially constrain future implementation should be
 recorded under `docs/adr/`.

@@ -74,6 +74,30 @@ godot --headless --path . -- --smoke-test
 It runs the actual configured main scene, emits `ROBO_SIM_SMOKE_TEST_OK`, and
 exits after two process frames.
 
+### Simulator CLI
+
+Run a deterministic bounded simulation without editor interaction:
+
+```bash
+godot --headless --path . -- \
+  --steps 1000 \
+  --fixed-dt 0.01 \
+  --mode fast
+```
+
+`--mode real-time` advances one simulation step per aligned Godot physics tick.
+`--mode fast` executes bounded runs synchronously; an unbounded graphical fast
+run uses `--steps-per-tick` logical steps per physics tick. Fixed timesteps must
+be reciprocals of integral tick rates from 1 through 1000 Hz.
+
+A successful bounded run emits a machine-readable summary marker such as:
+
+```text
+ROBO_SIM_COMPLETE steps=1000 simulation_time=10.000000000 fixed_delta=0.010000000 mode=fast
+```
+
+Invalid arguments fail before simulation begins and exit with status 2.
+
 ## CI
 
 `.github/workflows/ci.yml` downloads the pinned Linux Godot release and invokes

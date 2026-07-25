@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://examples/empty_world/empty_world.gd" id="1_main"]
+[ext_resource type="Script" path="res://simulator/core/simulation_kernel.gd" id="2_kernel"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -25,6 +26,11 @@ size = Vector3(1, 1, 1)
 [node name="EmptyWorld" type="Node3D"]
 script = ExtResource("1_main")
 
+[node name="SimulationKernel" type="Node" parent="."]
+process_physics_priority = -100
+script = ExtResource("2_kernel")
+auto_initialize = false
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_world")
 
@@ -42,9 +48,10 @@ material_override = SubResource("StandardMaterial_floor")
 position = Vector3(0, -0.05, 0)
 shape = SubResource("BoxShape_floor")
 
-[node name="OriginMarker" type="MeshInstance3D" parent="."]
+[node name="OriginMarker" type="MeshInstance3D" parent="." groups=["simulator_entity"]]
 position = Vector3(0, 0.5, 0)
 mesh = SubResource("BoxMesh_marker")
+metadata/simulator_entity_id = "world.origin"
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.894427, 0.447214, 0, -0.447214, 0.894427, 5, 4, 7)

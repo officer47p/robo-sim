@@ -46,6 +46,7 @@ func _test_main_scene_contract() -> void:
 	_expect_equal(scene.name, "EmptyWorld", "the main scene should have a stable root name")
 	_expect_true(scene.has_node("Camera3D"), "the main scene should include a camera")
 	_expect_true(scene.has_node("Floor/CollisionShape3D"), "the main scene should include floor collision")
+	_expect_true(scene.has_node("SimulationKernel"), "the main scene should include the simulation kernel")
 	scene.free()
 
 
