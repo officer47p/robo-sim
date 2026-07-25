@@ -31,6 +31,7 @@ var _initialized := false
 var _participants: Array[Node] = []
 var _previous_physics_ticks_per_second := -1
 var _registered_entities: Array[Node] = []
+var _single_step_pending := false
 
 
 func _ready() -> void:
@@ -40,7 +41,12 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if not _initialized or clock.state != SimulationClock.State.RUNNING:
+	if not _initialized:
+		return
+	if _single_step_pending:
+		_complete_pending_single_step()
+		return
+	if clock.state != SimulationClock.State.RUNNING:
 		return
 
 	var steps_this_tick := 1
@@ -99,6 +105,7 @@ func initialize_simulation() -> bool:
 		return false
 
 	clock.reset()
+	PhysicsServer3D.set_active(false)
 	if run_mode == RunMode.REAL_TIME:
 		_previous_physics_ticks_per_second = Engine.physics_ticks_per_second
 		Engine.physics_ticks_per_second = roundi(1.0 / fixed_delta)
@@ -157,8 +164,10 @@ func shutdown_simulation() -> bool:
 
 	for participant in _participants:
 		_call_participant(participant, "simulation_shutdown")
+	_single_step_pending = false
 	clock.stop()
 	logger.info("simulation_shutdown")
+	PhysicsServer3D.set_active(true)
 	_restore_engine_tick_rate()
 	_initialized = false
 	shutdown_completed.emit()
@@ -170,6 +179,7 @@ func start_simulation() -> bool:
 		return false
 	var did_start := clock.start()
 	if did_start:
+		PhysicsServer3D.set_active(true)
 		logger.info("simulation_started")
 	return did_start
 
@@ -177,6 +187,7 @@ func start_simulation() -> bool:
 func pause_simulation() -> bool:
 	var did_pause := clock.pause()
 	if did_pause:
+		PhysicsServer3D.set_active(false)
 		logger.info("simulation_paused")
 	return did_pause
 
@@ -184,6 +195,7 @@ func pause_simulation() -> bool:
 func resume_simulation() -> bool:
 	var did_resume := clock.resume()
 	if did_resume:
+		PhysicsServer3D.set_active(true)
 		logger.info("simulation_resumed")
 	return did_resume
 
@@ -193,11 +205,8 @@ func single_step_simulation() -> bool:
 		return false
 
 	_call_before_step()
-	if not clock.single_step():
-		return false
-	_call_after_step()
-	step_completed.emit(clock.step_count, clock.simulation_time)
-	logger.debug("simulation_single_step")
+	_single_step_pending = true
+	PhysicsServer3D.set_active(true)
 	return true
 
 
@@ -205,6 +214,8 @@ func reset_simulation() -> bool:
 	if not _initialized:
 		return false
 
+	_single_step_pending = false
+	PhysicsServer3D.set_active(false)
 	for entity in _registered_entities:
 		if not is_instance_valid(entity):
 			continue
@@ -265,6 +276,22 @@ func _advance_running_step() -> bool:
 	_call_after_step()
 	step_completed.emit(clock.step_count, clock.simulation_time)
 	return true
+
+
+func _complete_pending_single_step() -> void:
+	_single_step_pending = false
+	if not clock.single_step():
+		PhysicsServer3D.set_active(false)
+		return
+	_call_after_step()
+	step_completed.emit(clock.step_count, clock.simulation_time)
+	logger.debug("simulation_single_step")
+	call_deferred("_deactivate_physics_after_single_step")
+
+
+func _deactivate_physics_after_single_step() -> void:
+	if _initialized and clock.state == SimulationClock.State.PAUSED and not _single_step_pending:
+		PhysicsServer3D.set_active(false)
 
 
 func _call_before_step() -> void:

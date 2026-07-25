@@ -15,6 +15,10 @@ fixed timestep is immutable during an initialized kernel run.
 Simulation time is always calculated as `step_count * fixed_delta`; elapsed
 wall-clock and render-frame deltas never change it.
 
+The kernel deactivates `PhysicsServer3D` while stopped or paused. A requested
+single-step temporarily activates the physics server for one physics frame,
+advances the clock and participants once, then returns to the paused state.
+
 ## Run modes
 
 Real-time mode advances once per Godot physics tick. The kernel configures

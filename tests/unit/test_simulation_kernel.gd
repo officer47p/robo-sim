@@ -37,6 +37,7 @@ func _run_tests() -> void:
 	_test_clock_rejects_invalid_timestep()
 	_test_clock_is_repeatable()
 	_test_entity_identifiers_are_stable()
+	_test_kernel_pause_and_single_step()
 	_test_kernel_lifecycle_and_reset()
 	_test_structured_logging()
 
@@ -142,6 +143,30 @@ func _test_entity_identifiers_are_stable() -> void:
 	first_entity.free()
 	second_entity.free()
 	repeated_first.free()
+
+
+func _test_kernel_pause_and_single_step() -> void:
+	var kernel = KernelScript.new()
+	kernel.auto_initialize = false
+	get_root().add_child(kernel)
+	_expect_equal(kernel.configure(0.01, KernelScript.RunMode.REAL_TIME, 1), OK, "kernel config")
+	_expect_true(kernel.initialize_simulation(), "single-step kernel should initialize")
+	_expect_true(kernel.start_simulation(), "single-step kernel should start")
+	kernel._physics_process(0.01)
+	_expect_equal(kernel.clock.step_count, 1, "running kernel should advance during physics processing")
+	_expect_true(kernel.pause_simulation(), "running kernel should pause")
+	kernel._physics_process(0.01)
+	_expect_equal(kernel.clock.step_count, 1, "paused kernel should not advance")
+	_expect_true(kernel.single_step_simulation(), "paused kernel should accept one step")
+	kernel._physics_process(0.01)
+	_expect_equal(kernel.clock.step_count, 2, "pending single-step should advance exactly once")
+	_expect_equal(
+		kernel.clock.state,
+		ClockScript.State.PAUSED,
+		"kernel single-step should leave the clock paused",
+	)
+	kernel.shutdown_simulation()
+	kernel.queue_free()
 
 
 func _test_kernel_lifecycle_and_reset() -> void:
