@@ -39,18 +39,85 @@ fi
 
 printf 'Using Godot %s\n' "${GODOT_VERSION}"
 
+run_godot_checked() {
+  local output
+  if ! output="$("${GODOT_EXECUTABLE}" "$@" 2>&1)"; then
+    printf '%s\n' "${output}"
+    return 1
+  fi
+  printf '%s\n' "${output}"
+  if [[ "${output}" == *"SCRIPT ERROR:"* ]] || [[ "${output}" == *"ERROR:"* ]]; then
+    printf '%s\n' "Godot emitted an error while returning a successful process status." >&2
+    return 1
+  fi
+}
+
 printf '%s\n' "Checking project import and GDScript static analysis..."
-"${GODOT_EXECUTABLE}" --headless --path "${PROJECT_ROOT}" --editor --quit
+run_godot_checked --headless --path "${PROJECT_ROOT}" --editor --quit
 
 printf '%s\n' "Running unit tests..."
-"${GODOT_EXECUTABLE}" \
+run_godot_checked \
   --headless \
   --path "${PROJECT_ROOT}" \
   --script res://tests/unit/test_project_foundation.gd
+run_godot_checked \
+  --headless \
+  --path "${PROJECT_ROOT}" \
+  --script res://tests/unit/test_simulation_kernel.gd
+run_godot_checked \
+  --headless \
+  --path "${PROJECT_ROOT}" \
+  --script res://tests/unit/test_simulator_cli.gd
+
+printf '%s\n' "Running bounded simulation integration tests..."
+fast_output="$(
+  run_godot_checked \
+    --headless \
+    --path "${PROJECT_ROOT}" \
+    -- \
+    --steps 5 \
+    --fixed-dt 0.02 \
+    --mode fast
+)"
+printf '%s\n' "${fast_output}"
+readonly EXPECTED_FAST_SUMMARY="ROBO_SIM_COMPLETE steps=5 simulation_time=0.100000000 fixed_delta=0.020000000 mode=fast"
+if [[ "${fast_output}" != *"${EXPECTED_FAST_SUMMARY}"* ]]; then
+  printf '%s\n' "Fast bounded simulation did not produce the expected summary." >&2
+  exit 1
+fi
+
+repeated_fast_output="$(
+  run_godot_checked \
+    --headless \
+    --path "${PROJECT_ROOT}" \
+    -- \
+    --steps 5 \
+    --fixed-dt 0.02 \
+    --mode fast
+)"
+if [[ "${repeated_fast_output}" != *"${EXPECTED_FAST_SUMMARY}"* ]]; then
+  printf '%s\n' "Repeated fast simulation did not reproduce the expected summary." >&2
+  exit 1
+fi
+
+real_time_output="$(
+  run_godot_checked \
+    --headless \
+    --path "${PROJECT_ROOT}" \
+    -- \
+    --steps 3 \
+    --fixed-dt 0.02 \
+    --mode real-time
+)"
+printf '%s\n' "${real_time_output}"
+if [[ "${real_time_output}" != *"ROBO_SIM_COMPLETE steps=3 simulation_time=0.060000000 fixed_delta=0.020000000 mode=real-time"* ]]; then
+  printf '%s\n' "Real-time bounded simulation did not produce the expected summary." >&2
+  exit 1
+fi
 
 printf '%s\n' "Running headless scene smoke test..."
 smoke_output="$(
-  "${GODOT_EXECUTABLE}" \
+  run_godot_checked \
     --headless \
     --path "${PROJECT_ROOT}" \
     -- \
