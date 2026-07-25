@@ -10,9 +10,35 @@ config_version=5
 
 [application]
 
-config/name="robo-sim"
+config/name="Robo Sim"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
+run/main_scene="res://examples/empty_world/empty_world.tscn"
+
+[debug]
+
+gdscript/warnings/assert_always_false=2
+gdscript/warnings/confusable_identifier=2
+gdscript/warnings/confusable_local_declaration=2
+gdscript/warnings/incompatible_ternary=2
+gdscript/warnings/inference_on_variant=1
+gdscript/warnings/native_method_override=2
+gdscript/warnings/return_value_discarded=1
+gdscript/warnings/shadowed_global_identifier=2
+gdscript/warnings/standalone_expression=2
+gdscript/warnings/standalone_ternary=2
+gdscript/warnings/unassigned_variable=2
+gdscript/warnings/unreachable_code=2
+gdscript/warnings/unsafe_call_argument=1
+gdscript/warnings/unsafe_cast=1
+gdscript/warnings/unsafe_method_access=1
+gdscript/warnings/unsafe_property_access=1
+
+[display]
+
+window/size/viewport_height=540
+window/size/viewport_width=960
+window/stretch/mode="canvas_items"
 
 [physics]
 
@@ -20,4 +46,6 @@ config/icon="res://icon.svg"
 
 [rendering]
 
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
 rendering_device/driver.windows="d3d12"

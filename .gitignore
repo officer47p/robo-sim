@@ -1,3 +1,19 @@
-# Godot 4+ specific ignores
+# Godot-generated files
 .godot/
 /android/
+*.translation
+
+# Exported builds and packages
+/build/
+/dist/
+
+# Local editor and operating-system state
+.DS_Store
+.idea/
+.vscode/
+
+# Logs, coverage, and local environment files
+*.log
+coverage/
+.env
+.env.*
