@@ -1,0 +1,90 @@
+# Development
+
+## Supported environment
+
+The pinned engine version is Godot 4.6.1 standard (non-.NET) with Jolt physics.
+The supported desktop targets are:
+
+- Ubuntu 22.04 or newer (Ubuntu 24.04 is the CI environment)
+- macOS 13 or newer
+- Windows 11 with Git Bash or WSL for `tools/check.sh`
+
+Godot patch upgrades require a deliberate repository change and a passing
+clean-checkout CI run. The project does not currently publish export builds.
+
+## Setup
+
+1. Install the standard build of Godot 4.6.1.
+2. Clone the repository.
+3. Open `project.godot` once to import project resources.
+4. Press **F6** in the editor or run `godot --path .`.
+
+The project has no addon, package-manager, ROS, or native compiler dependency
+in Phase 0.
+
+## Repository checks
+
+Run every check from the repository root:
+
+```bash
+./tools/check.sh
+```
+
+If Godot is not available as `godot4` or `godot`, set the executable explicitly:
+
+```bash
+GODOT_BIN=/absolute/path/to/godot ./tools/check.sh
+```
+
+The command fails fast and performs:
+
+1. Engine version validation.
+2. Project import and GDScript static parsing.
+3. Foundation unit tests.
+4. Main-scene headless smoke testing with a bounded exit.
+
+The GDScript warning policy is configured in `project.godot`. Formatting is
+configured in `.editorconfig`: GDScript uses tabs, structured data and shell
+continuations use two spaces, files use LF endings, and trailing whitespace is
+removed except in Markdown.
+
+## Manual checks
+
+Before a phase boundary:
+
+1. Open and run the main scene graphically.
+2. Confirm the origin marker, floor, and background render.
+3. Press **Escape** and confirm a clean exit.
+4. Run `./tools/check.sh`.
+5. Inspect `git diff --check` and `git status --short`.
+
+## Tests
+
+The current test runner is intentionally dependency-free. Unit test scripts
+extend `SceneTree`, print a stable success marker, and return a non-zero process
+exit code on failure. As features grow, split tests by component and keep
+fixture assets small.
+
+Smoke-test mode is a user argument after Godot's `--` separator:
+
+```bash
+godot --headless --path . -- --smoke-test
+```
+
+It runs the actual configured main scene, emits `ROBO_SIM_SMOKE_TEST_OK`, and
+exits after two process frames.
+
+## CI
+
+`.github/workflows/ci.yml` downloads the pinned Linux Godot release and invokes
+`tools/check.sh` for pushes and pull requests. CI deliberately calls the same
+entry point developers use locally.
+
+## Contribution hygiene
+
+- Do not commit `.godot/`, exported builds, local editor settings, logs, or
+  credentials.
+- Add documentation in the same commit as a behavior change.
+- Use focused Conventional Commit messages.
+- Record architectural choices in `docs/adr/`.
+- Run all checks before each commit.
