@@ -49,3 +49,29 @@ Phase 2 must not begin until every Phase 1 acceptance criterion passes.
 - Initialization and shutdown lifecycle: Passed.
 - Structured simulation-time logging: Passed.
 - Graphical and headless examples: Passed.
+
+## Phase 2 — First native robot
+
+Status: Complete (2026-07-25)
+
+- [x] Review Phase 2 scope and Phase 1 simulation contracts.
+- [x] Define robot, link, joint, actuator, controller, and motion-test contracts.
+- [x] Add deterministic kinematics and actuator tests.
+- [x] Implement reusable robot interfaces and differential-drive control.
+- [x] Add a graphical and headless obstacle demonstration.
+- [x] Verify command limits, stopping, repeatability, and physical motion.
+- [x] Document behavior, limitations, and architectural decisions.
+- [x] Complete focused commits and the Phase 2 acceptance report.
+
+Phase 3 must not begin until every Phase 2 acceptance criterion passes.
+
+### Acceptance result
+
+- Forward, reverse, and rotation commands: Passed in the Jolt scene.
+- Stable zero-command stop: Passed below the documented 0.02 speed tolerance.
+- Configured wheel velocity and acceleration limits: Passed.
+- Deterministic motor response and control results: Passed.
+- Repeated physical command sequence: Passed within 0.03 m and 0.03 rad.
+- Exposed pose, chassis velocity, commands, joints, and wheel state: Passed.
+- Programmatic and keyboard control: Passed.
+- Graphical and headless obstacle example: Passed.
