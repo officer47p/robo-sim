@@ -1,0 +1,111 @@
+# Architecture
+
+## Scope
+
+Robo Sim is a lightweight robotics simulator whose primary product surface is
+a deterministic, headless-capable Godot application. The project targets
+differential-drive robots, basic physics-backed sensors, URDF import, scenario
+execution, and optional ROS 2 integration.
+
+The project does not target photorealistic rendering, high-fidelity synthetic
+data, a reinforcement-learning platform, or parity with specialized industrial
+robotics simulators.
+
+## Design goals
+
+- Keep simulation time independent from rendering time.
+- Make headless operation a first-class execution mode.
+- Keep deterministic logic testable without editor interaction.
+- Keep ROS 2 and other transports outside the simulation core.
+- Prefer GDScript until profiling demonstrates a concrete bottleneck.
+- Keep each sensor independently scheduled by simulation time.
+
+## Component boundaries
+
+```text
+examples / scenarios
+         |
+         v
+ simulator/core <---- simulator/robots
+         ^                    |
+         |                    v
+ simulator/transport     simulator/sensors
+         |
+         v
+ optional external bridges (including ROS 2)
+```
+
+### Core
+
+`simulator/core/` will own simulation lifecycle, fixed-step time, entity
+identity, and structured logging. It must not depend on robot types, sensors,
+rendering, or ROS 2.
+
+### Robots
+
+`simulator/robots/` will own robot, link, joint, actuator, and controller
+abstractions. Robots consume core time and lifecycle services.
+
+### Sensors
+
+`simulator/sensors/` will own update scheduling and sensor implementations.
+Sensor timestamps come from simulation time rather than wall-clock or render
+time.
+
+### Scenarios
+
+`simulator/scenarios/` will own versioned configuration, validation, seeded
+execution, and batch orchestration.
+
+### Transport
+
+`simulator/transport/` will expose simulator state and control operations over
+a small transport-neutral protocol. ROS 2 support is initially expected to be
+an external bridge so the simulator remains runnable without ROS installed.
+
+### Import tooling
+
+`addons/` will contain editor integrations such as the future URDF importer.
+Imported visual and collision geometry will remain separate.
+
+## Runtime lifecycle
+
+Phase 0 only supplies the composition root: the empty-world main scene. The
+planned lifecycle is:
+
+1. Load and validate configuration.
+2. Initialize the core and register entities in a stable order.
+3. Run zero or more fixed simulation steps.
+4. Publish state produced by each completed step.
+5. Shut down transports and simulator services cleanly.
+
+The exact lifecycle API and fixed-step behavior are Phase 1 decisions.
+
+## Testing strategy
+
+- Unit scripts test deterministic logic through Godot's headless runtime.
+- Integration tests load scenes and exercise component boundaries.
+- Smoke tests verify project import and bounded main-scene startup.
+- CI runs `tools/check.sh`, the same entry point used locally.
+
+Scene tests should avoid assertions based on rendered pixels unless the
+rendering behavior itself is under test.
+
+## Repository map
+
+```text
+addons/                  editor plugins and importers
+assets/                  small redistributable assets
+docs/                    architecture, decisions, and development guidance
+examples/                runnable scenes
+simulator/               runtime implementation
+tests/                   unit, integration, and fixture data
+tools/                   developer and CI commands
+```
+
+## Decisions
+
+- [ADR-0001: Use Godot 4.6 and Jolt](adr/0001-use-godot-and-jolt.md)
+
+New decisions that materially constrain future implementation should be
+recorded under `docs/adr/`.
