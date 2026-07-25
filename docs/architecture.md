@@ -43,8 +43,10 @@ sensors, rendering, or ROS 2.
 
 ### Robots
 
-`simulator/robots/` will own robot, link, joint, actuator, and controller
-abstractions. Robots consume core time and lifecycle services.
+`simulator/robots/` owns robot, link, joint, actuator, kinematics, and
+controller abstractions. Robots consume fixed time and lifecycle services from
+the core. The first implementation is a differential-drive `RigidBody3D`
+whose velocity controller is a simulation participant.
 
 ### Sensors
 
@@ -117,6 +119,7 @@ tools/                   developer and CI commands
 
 - [ADR-0001: Use Godot 4.6 and Jolt](adr/0001-use-godot-and-jolt.md)
 - [ADR-0002: Use a step-count-based simulation kernel](adr/0002-simulation-kernel-timing.md)
+- [ADR-0003: Use velocity-controlled native robot bodies](adr/0003-velocity-controlled-native-robot.md)
 
 New decisions that materially constrain future implementation should be
 recorded under `docs/adr/`.

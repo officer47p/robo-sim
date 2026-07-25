@@ -1,0 +1,94 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://simulator/robots/differential_drive_robot.gd" id="1_robot"]
+[ext_resource type="Script" path="res://simulator/robots/robot_link.gd" id="2_link"]
+[ext_resource type="Script" path="res://simulator/robots/differential_drive_controller.gd" id="3_controller"]
+[ext_resource type="Script" path="res://simulator/robots/wheel_velocity_actuator.gd" id="4_actuator"]
+[ext_resource type="Script" path="res://simulator/robots/robot_joint.gd" id="5_joint"]
+
+[sub_resource type="StandardMaterial3D" id="Material_chassis"]
+albedo_color = Color(0.08, 0.42, 0.78, 1)
+metallic = 0.15
+roughness = 0.42
+
+[sub_resource type="BoxMesh" id="Mesh_chassis"]
+material = SubResource("Material_chassis")
+size = Vector3(0.64, 0.2, 0.44)
+
+[sub_resource type="BoxShape3D" id="Shape_chassis"]
+size = Vector3(0.64, 0.2, 0.44)
+
+[sub_resource type="StandardMaterial3D" id="Material_wheel"]
+albedo_color = Color(0.025, 0.03, 0.04, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="Mesh_wheel"]
+material = SubResource("Material_wheel")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.05
+radial_segments = 24
+
+[sub_resource type="CylinderShape3D" id="Shape_wheel"]
+height = 0.05
+radius = 0.1
+
+[node name="DifferentialDriveRobot" type="RigidBody3D"]
+mass = 8.0
+continuous_cd = true
+can_sleep = false
+axis_lock_angular_x = true
+axis_lock_angular_z = true
+script = ExtResource("1_robot")
+robot_name = "differential_drive_robot"
+simulator_entity_id = "robot.base"
+motor_response_time = 0.08
+
+[node name="ChassisCollision" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_chassis")
+
+[node name="LeftWheelCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-0.25, -0.1, 0)
+rotation_degrees = Vector3(0, 0, 90)
+shape = SubResource("Shape_wheel")
+
+[node name="RightWheelCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0.25, -0.1, 0)
+rotation_degrees = Vector3(0, 0, 90)
+shape = SubResource("Shape_wheel")
+
+[node name="BaseLink" type="Node3D" parent="."]
+script = ExtResource("2_link")
+link_name = "base_link"
+
+[node name="Chassis" type="MeshInstance3D" parent="BaseLink"]
+mesh = SubResource("Mesh_chassis")
+
+[node name="LeftWheel" type="MeshInstance3D" parent="BaseLink"]
+position = Vector3(-0.25, -0.1, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("Mesh_wheel")
+
+[node name="RightWheel" type="MeshInstance3D" parent="BaseLink"]
+position = Vector3(0.25, -0.1, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("Mesh_wheel")
+
+[node name="DriveController" type="Node" parent="."]
+script = ExtResource("3_controller")
+
+[node name="LeftWheelActuator" type="Node" parent="DriveController"]
+script = ExtResource("4_actuator")
+actuator_name = "left_wheel_actuator"
+
+[node name="RightWheelActuator" type="Node" parent="DriveController"]
+script = ExtResource("4_actuator")
+actuator_name = "right_wheel_actuator"
+
+[node name="LeftWheelJoint" type="Node" parent="DriveController"]
+script = ExtResource("5_joint")
+joint_name = "left_wheel_joint"
+
+[node name="RightWheelJoint" type="Node" parent="DriveController"]
+script = ExtResource("5_joint")
+joint_name = "right_wheel_joint"
