@@ -1,8 +1,8 @@
 # Known limitations
 
-Phase 5 provides deterministic simulation timing, one native
+Phase 6 provides deterministic simulation timing, one native
 differential-drive robot, core sensors, planar physics-raycast LiDAR, and a
-scoped URDF scene importer.
+scoped URDF scene importer with independently scheduled RGB cameras.
 
 - URDF import supports a single open link tree with fixed, revolute,
   continuous, and prismatic joints. Closed chains and soft bodies are rejected.
@@ -16,7 +16,15 @@ scoped URDF scene importer.
 - `package://` mesh paths require explicit package-root mappings. External mesh
   paths that escape the project are rejected.
 - No scenario format, recording, or batch execution is available.
-- No camera output or rendering contract is defined.
+- Native `--headless` mode disables Godot rendering, so RGB cameras allocate no
+  viewport and publish no pixel frames in that mode.
+- Approximate depth camera output is not implemented. The Compatibility
+  renderer has no stable renderer-neutral metric depth readback.
+- RGB output is not pixel-deterministic across renderers, GPUs, drivers, or
+  operating systems.
+- RGB frame delivery is deferred outside physics callbacks, but GPU-to-CPU
+  image readback can still add main-thread latency at high resolutions or
+  rates.
 - No ROS 2 or other external transport is implemented.
 - Differential-drive wheels have visual and collision geometry, but they are
   not connected by physical hinge joints or torque motors. The controller
@@ -57,5 +65,4 @@ scoped URDF scene importer.
 - Jolt and Godot's real-time rigid-body pipeline are not intended to reproduce
   a high-fidelity engineering dynamics solver.
 
-The next recommended milestone is Phase 6: camera sensors and rendering
-contracts.
+The next recommended milestone is Phase 7: an optional external ROS 2 bridge.

@@ -46,7 +46,8 @@ or label physics-raycast grids as rendered depth merely to satisfy this phase.
 - Cameras have independent schedules and render targets.
 - Physics callbacks only request frames; they do not wait for rendering or GPU
   readback.
-- A published `Image` is an immutable snapshot suitable for later transport.
+- A published `Image` is an independent CPU snapshot suitable for later
+  transport.
 - Multiple due timestamps before one render may share the same pixel snapshot,
   matching the existing high-rate sensor rule that multiple samples in one
   engine tick share current state.

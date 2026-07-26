@@ -173,16 +173,39 @@ Phase 6 must not begin until every Phase 5 acceptance criterion passes.
 
 ## Phase 6 — Camera sensors
 
-Status: In progress (2026-07-26)
+Status: Complete (2026-07-26)
 
 - [x] Review Phase 6 scope and the existing simulation-timed sensor contract.
 - [x] Define the dedicated-viewport and asynchronous frame-delivery architecture.
 - [x] Evaluate maintainable depth output for the selected Compatibility renderer.
-- [ ] Add deterministic camera configuration, scheduling, and dimension tests.
-- [ ] Implement independently scheduled RGB camera sensors.
-- [ ] Disable render resources when cameras or rendering are unavailable.
-- [ ] Add bounded graphical and headless camera verification scenes.
-- [ ] Document the measurement schema, platform behavior, and fidelity limits.
-- [ ] Complete focused commits and the Phase 6 acceptance report.
+- [x] Add deterministic camera configuration, scheduling, and dimension tests.
+- [x] Implement independently scheduled RGB camera sensors.
+- [x] Disable render resources when cameras or rendering are unavailable.
+- [x] Add bounded graphical and headless camera verification scenes.
+- [x] Document the measurement schema, platform behavior, and fidelity limits.
+- [x] Complete focused commits and the Phase 6 acceptance report.
 
 Phase 7 must not begin until every Phase 6 acceptance criterion passes.
+
+### Acceptance result
+
+- Configured frame sizes: Passed at 160×120 and 80×60 in the real
+  Compatibility renderer and deterministic frame-delivery tests.
+- Configured rates: Passed with five 10 Hz frames and two 4 Hz frames over
+  0.50 seconds of simulation time.
+- Simulation timestamps: Passed at exact scheduled times through 0.50 seconds,
+  independent of render completion time.
+- Disabled rendering: Passed with no viewport allocation at startup and
+  pending work/resource cleanup when disabled after a request.
+- Independent cameras: Passed with separate resolutions, schedules, render
+  targets, frame identifiers, and histories.
+- Deferred delivery: Passed with due timestamps queued during physics and
+  completed images published only after a rendered frame is supplied.
+- Graphical output: Passed with two real viewport captures containing the
+  bounded reference scene on Godot 4.6.1 Compatibility/Apple M3.
+- Native headless behavior: Passed with 50 physics steps, zero pixel frames,
+  zero camera viewports, and expected dropped-frame accounting.
+- Approximate depth evaluation: Deferred because the selected renderer has no
+  maintainable renderer-neutral metric depth-buffer readback.
+- Automated coverage: Passed with 50 focused camera assertions and the
+  complete repository check suite on Godot 4.6.1 with Jolt.

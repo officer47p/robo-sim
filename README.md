@@ -6,8 +6,8 @@ differential-drive `RigidBody3D` with limited wheel-velocity actuators,
 programmatic and keyboard control, reset support, repeatable headless motion
 tests, simulation-timed core sensors, and configurable planar physics-raycast
 LiDAR with optional debug visualization. It also includes a deliberately
-limited URDF scene importer. ROS 2 integration is intentionally not
-implemented yet.
+limited URDF scene importer and independently scheduled RGB camera sensors.
+ROS 2 integration is intentionally not implemented yet.
 
 ## Requirements
 
@@ -79,11 +79,12 @@ See [Development](docs/development.md) for setup and troubleshooting, and
 
 ## Project status
 
-Phase 5 adds a scoped URDF scene importer with validation, stable diagnostics,
-and repeatable reimport. See
+Phase 6 adds independently scheduled RGB cameras with on-demand viewport
+rendering and deferred frame delivery. See
 [Differential drive](docs/differential-drive.md) for its configuration and
 control contract, [Sensors](docs/sensors.md) for shared measurements,
 [Physics-raycast LiDAR](docs/lidar.md) for scan geometry and benchmarks,
+[RGB camera](docs/rgb-camera.md) for frame output and platform behavior,
 [URDF importer](docs/urdf-importer.md) for the supported subset and workflow,
 [Simulation kernel](docs/simulation-kernel.md) for timing, and
 [Known limitations](docs/known-limitations.md) for intentionally deferred

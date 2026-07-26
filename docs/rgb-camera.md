@@ -37,7 +37,7 @@ field_of_view_degrees     configured vertical field of view
 format                    Godot Image.Format value
 frame_id                  zero-based completed-render identifier
 height                    captured pixel height
-image                     immutable Image snapshot
+image                     independent CPU Image snapshot
 near_clip                 configured near plane in meters
 projection                "perspective"
 resolution                captured Vector2i dimensions
