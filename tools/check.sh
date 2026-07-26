@@ -72,6 +72,10 @@ run_godot_checked \
   --headless \
   --path "${PROJECT_ROOT}" \
   --script res://tests/unit/test_differential_drive.gd
+run_godot_checked \
+  --headless \
+  --path "${PROJECT_ROOT}" \
+  --script res://tests/unit/test_sensors.gd
 
 printf '%s\n' "Running bounded simulation integration tests..."
 fast_output="$(
@@ -147,6 +151,20 @@ printf '%s\n' "${robot_output}"
 
 if [[ "${robot_output}" != *"ROBOT_SMOKE_TEST_OK"* ]]; then
   printf '%s\n' "Differential-drive smoke-test success marker was not emitted." >&2
+  exit 1
+fi
+
+printf '%s\n' "Running non-visual sensor smoke test..."
+sensor_output="$(
+  run_godot_checked \
+    --headless \
+    --path "${PROJECT_ROOT}" \
+    res://tests/integration/sensor_smoke_test.tscn
+)"
+printf '%s\n' "${sensor_output}"
+
+if [[ "${sensor_output}" != *"SENSOR_SMOKE_TEST_OK"* ]]; then
+  printf '%s\n' "Sensor smoke-test success marker was not emitted." >&2
   exit 1
 fi
 

@@ -3,9 +3,9 @@
 Robo Sim is an early-stage, lightweight robotics simulator built with Godot.
 The simulator currently provides a fixed-step kernel and a native
 differential-drive `RigidBody3D` with limited wheel-velocity actuators,
-programmatic and keyboard control, reset support, and repeatable headless motion
-tests. Sensors, URDF import, and ROS 2 integration are intentionally not
-implemented yet.
+programmatic and keyboard control, reset support, repeatable headless motion
+tests, and simulation-timed non-visual sensors. URDF import and ROS 2
+integration are intentionally not implemented yet.
 
 ## Requirements
 
@@ -65,9 +65,10 @@ See [Development](docs/development.md) for setup and troubleshooting, and
 
 ## Project status
 
-Phase 2 adds the first native robot. See
+Phase 3 adds the first non-visual sensor suite to the native robot. See
 [Differential drive](docs/differential-drive.md) for its configuration and
-control contract, [Simulation kernel](docs/simulation-kernel.md) for timing, and
+control contract, [Sensors](docs/sensors.md) for non-visual measurements,
+[Simulation kernel](docs/simulation-kernel.md) for timing, and
 [Known limitations](docs/known-limitations.md) for intentionally deferred
 features.
 

@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://tests/integration/sensor_smoke_test.gd" id="1_test"]
+[ext_resource type="Script" path="res://simulator/core/simulation_kernel.gd" id="2_kernel"]
+[ext_resource type="PackedScene" path="res://simulator/robots/differential_drive_robot.tscn" id="3_robot"]
+
+[sub_resource type="BoxShape3D" id="Shape_floor"]
+size = Vector3(12, 0.1, 12)
+
+[node name="SensorSmokeTest" type="Node3D"]
+script = ExtResource("1_test")
+
+[node name="SimulationKernel" type="Node" parent="."]
+process_physics_priority = -100
+script = ExtResource("2_kernel")
+auto_initialize = false
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+position = Vector3(0, -0.05, 0)
+shape = SubResource("Shape_floor")
+
+[node name="DifferentialDriveRobot" parent="." instance=ExtResource("3_robot")]
+position = Vector3(0, 0.24, 0)

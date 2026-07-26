@@ -40,10 +40,11 @@ The command fails fast and performs:
 
 1. Engine version validation.
 2. Project import and GDScript static parsing.
-3. Foundation, simulation-kernel, CLI, and differential-drive unit tests.
+3. Foundation, simulation-kernel, CLI, differential-drive, and sensor unit tests.
 4. Bounded real-time and fast simulation checks.
 5. Main-scene headless smoke testing with a bounded exit.
 6. A two-cycle Jolt differential-drive motion smoke test.
+7. An integrated encoder, joint-state, pose, IMU, and contact smoke test.
 
 The GDScript warning policy is configured in `project.godot`. Formatting is
 configured in `.editorconfig`: GDScript uses tabs, structured data and shell
@@ -119,6 +120,16 @@ godot --headless --path . \
 The acceptance scenario performs forward, reverse, rotate, and stop commands,
 resets the simulation, repeats the sequence, checks motion tolerances, and
 emits `ROBOT_SMOKE_TEST_OK`.
+
+Run the integrated non-visual sensor scenario:
+
+```bash
+godot --headless --path . res://tests/integration/sensor_smoke_test.tscn
+```
+
+It validates exact scheduled counts, monotonic timestamps, disabled-sensor
+behavior, encoder/joint agreement, robot motion, IMU response, and floor
+contact before emitting `SENSOR_SMOKE_TEST_OK`.
 
 ## CI
 
