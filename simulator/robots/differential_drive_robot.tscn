@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://simulator/robots/differential_drive_robot.gd" id="1_robot"]
 [ext_resource type="Script" path="res://simulator/robots/robot_link.gd" id="2_link"]
@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://simulator/sensors/imu_sensor.gd" id="9_imu"]
 [ext_resource type="Script" path="res://simulator/sensors/contact_sensor.gd" id="10_contact"]
 [ext_resource type="Script" path="res://simulator/sensors/raycast_lidar_sensor.gd" id="11_lidar"]
+[ext_resource type="Script" path="res://simulator/sensors/rgb_camera_sensor.gd" id="12_camera"]
 
 [sub_resource type="StandardMaterial3D" id="Material_chassis"]
 albedo_color = Color(0.08, 0.42, 0.78, 1)
@@ -155,3 +156,13 @@ sensor_offset = Vector3(0, 0.16, -0.28)
 target_path = NodePath("../..")
 random_seed = 6
 visualization_enabled = true
+
+[node name="RgbCamera" type="Node" parent="Sensors"]
+script = ExtResource("12_camera")
+enabled = false
+history_capacity = 4
+sensor_name = "rgb_camera"
+update_frequency_hz = 10.0
+mount_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, -0.25)
+target_path = NodePath("../..")
+random_seed = 7

@@ -85,6 +85,18 @@ collision masks, local mounting offset, scan frequency, and seeded range
 noise. See [Physics-raycast LiDAR](lidar.md) for scan geometry and the complete
 measurement schema.
 
+## RGB camera
+
+`RgbCameraSensor` schedules dedicated-viewport captures from simulation time,
+then delivers completed `Image` snapshots outside the physics callback. Each
+camera has independent resolution, perspective field of view, clipping planes,
+render cull mask, mounting transform, and frequency. See
+[RGB camera](rgb-camera.md) for its frame schema, lifecycle, and platform
+limitations.
+
+Unlike scalar and vector sensors, the camera does not currently apply the
+shared bias or Gaussian-noise fields to pixels.
+
 ## Default robot sensors
 
 The native differential-drive robot includes:
@@ -97,6 +109,7 @@ The native differential-drive robot includes:
 | IMU | 50 Hz |
 | Contact | 10 Hz |
 | LiDAR | 10 Hz |
+| RGB camera | 10 Hz, disabled by default |
 
 Each sensor is available below the robot's `Sensors` node and can be disabled
 or reconfigured independently before simulation initialization.
