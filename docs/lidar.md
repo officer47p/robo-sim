@@ -78,3 +78,31 @@ differential-drive robot enables visualization for graphical runs.
 The differential-drive robot mounts a 270-degree, 5-degree-resolution LiDAR at
 10 Hz. It uses collision layer 1, ranges from 0.1 to 8 meters, and exposes the
 sensor at `Sensors/Lidar`.
+
+## Performance benchmark
+
+Run the repeatable headless benchmark directly:
+
+```bash
+godot --headless --path . res://tools/lidar_benchmark.tscn
+```
+
+The scene performs ten scans inside a four-wall Jolt collision world with
+visualization and history disabled. It checks the output shape and reports
+elapsed wall time, but it intentionally enforces no platform-specific timing
+threshold.
+
+The following single-run measurements were recorded on 2026-07-26 with Godot
+4.6.1, Jolt, headless Compatibility rendering, macOS 26.5.2 arm64, and an Apple
+M3:
+
+| Case | Rays/scan | Total rays | Baseline rays/s | Final rays/s |
+| --- | ---: | ---: | ---: | ---: |
+| Coarse (4°) | 90 | 900 | 254,094 | 690,184 |
+| Standard (1°) | 360 | 3,600 | 110,565 | 695,115 |
+| Dense (0.25°) | 1,440 | 14,400 | 32,389 | 684,476 |
+
+Profiling showed that the baseline regenerated the entire angle array for each
+ray, producing quadratic preparation work. Reusing the per-scan angle array
+removed that defect. These values are diagnostic local results, not portable
+performance guarantees.

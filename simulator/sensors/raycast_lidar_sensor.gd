@@ -106,7 +106,7 @@ func _capture_sensor_data(_timestamp: float, _context: Dictionary) -> Dictionary
 			excluded_rids.append((_target as CollisionObject3D).get_rid())
 
 	for index in angles.size():
-		var direction := get_local_ray_direction(index)
+		var direction := Vector3.FORWARD.rotated(Vector3.UP, angles[index]).normalized()
 		if can_query:
 			direction = (_target.global_transform.basis * direction).normalized()
 		var endpoint := origin + direction * maximum_range

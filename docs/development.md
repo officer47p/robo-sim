@@ -45,6 +45,7 @@ The command fails fast and performs:
 5. Main-scene headless smoke testing with a bounded exit.
 6. A two-cycle Jolt differential-drive motion smoke test.
 7. An integrated encoder, joint-state, pose, IMU, and contact smoke test.
+8. LiDAR reference-geometry acceptance and representative ray-count benchmark.
 
 The GDScript warning policy is configured in `project.godot`. Formatting is
 configured in `.editorconfig`: GDScript uses tabs, structured data and shell
@@ -130,6 +131,18 @@ godot --headless --path . res://tests/integration/sensor_smoke_test.tscn
 It validates exact scheduled counts, monotonic timestamps, disabled-sensor
 behavior, encoder/joint agreement, robot motion, IMU response, and floor
 contact before emitting `SENSOR_SMOKE_TEST_OK`.
+
+### LiDAR benchmark
+
+Run the headless ray-count benchmark independently:
+
+```bash
+godot --headless --path . res://tools/lidar_benchmark.tscn
+```
+
+It measures 90-, 360-, and 1,440-ray scans against a bounded Jolt world and
+prints one `LIDAR_BENCHMARK_CASE` record per configuration. It validates ray
+and scan counts without imposing a machine-dependent throughput threshold.
 
 ## CI
 

@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://tools/lidar_benchmark.gd" id="1_benchmark"]
+
+[sub_resource type="BoxShape3D" id="Shape_wall_x"]
+size = Vector3(0.2, 2, 20)
+
+[sub_resource type="BoxShape3D" id="Shape_wall_z"]
+size = Vector3(20, 2, 0.2)
+
+[node name="LidarBenchmark" type="Node3D"]
+script = ExtResource("1_benchmark")
+
+[node name="ScanOrigin" type="Marker3D" parent="."]
+position = Vector3(0, 1, 0)
+
+[node name="LeftWall" type="StaticBody3D" parent="."]
+position = Vector3(-10, 1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftWall"]
+shape = SubResource("Shape_wall_x")
+
+[node name="RightWall" type="StaticBody3D" parent="."]
+position = Vector3(10, 1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightWall"]
+shape = SubResource("Shape_wall_x")
+
+[node name="FrontWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 1, -10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FrontWall"]
+shape = SubResource("Shape_wall_z")
+
+[node name="BackWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 1, 10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BackWall"]
+shape = SubResource("Shape_wall_z")

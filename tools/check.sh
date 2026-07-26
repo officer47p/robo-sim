@@ -186,4 +186,18 @@ if [[ "${lidar_output}" != *"LIDAR_SMOKE_TEST_OK"* ]]; then
   exit 1
 fi
 
+printf '%s\n' "Running LiDAR ray-count benchmark..."
+lidar_benchmark_output="$(
+  run_godot_checked \
+    --headless \
+    --path "${PROJECT_ROOT}" \
+    res://tools/lidar_benchmark.tscn
+)"
+printf '%s\n' "${lidar_benchmark_output}"
+
+if [[ "${lidar_benchmark_output}" != *"LIDAR_BENCHMARK_OK"* ]]; then
+  printf '%s\n' "LiDAR benchmark success marker was not emitted." >&2
+  exit 1
+fi
+
 printf '%s\n' "All checks passed."
