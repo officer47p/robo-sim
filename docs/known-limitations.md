@@ -1,7 +1,7 @@
 # Known limitations
 
-Phase 3 provides deterministic simulation timing, one native
-differential-drive robot, and core non-visual sensors.
+Phase 4 provides deterministic simulation timing, one native
+differential-drive robot, core sensors, and planar physics-raycast LiDAR.
 
 - No URDF import is available.
 - No scenario format, recording, or batch execution is available.
@@ -25,6 +25,14 @@ differential-drive robot, and core non-visual sensors.
   signal, not contact points, normals, impulses, or force.
 - Sensor rates above the simulation tick rate emit multiple scheduled samples
   from the same physics state.
+- LiDAR is a single planar scan with one return per ray. It does not model beam
+  divergence, intensity, material response, multi-return echoes, rolling scan
+  timing, or motion distortion.
+- LiDAR rays execute sequentially in GDScript against the current physics
+  space. The recorded benchmark is diagnostic and not a cross-platform
+  throughput guarantee.
+- LiDAR visualization is an unshaded debug-line mesh, not a stable rendering or
+  synthetic-data interface.
 - Reset automatically restores `Node3D` transforms and `RigidBody3D` linear
   velocity, angular velocity, and sleeping state only. Other mutable state must
   be restored by a `simulation_reset` participant callback.
@@ -38,5 +46,5 @@ differential-drive robot, and core non-visual sensors.
 - Jolt and Godot's real-time rigid-body pipeline are not intended to reproduce
   a high-fidelity engineering dynamics solver.
 
-The next recommended milestone is Phase 4: configurable 2D physics-raycast
-LiDAR with optional visualization and a representative performance benchmark.
+The next recommended milestone is Phase 5: a deliberately limited URDF
+importer MVP with clear validation and unsupported-feature diagnostics.

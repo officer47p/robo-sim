@@ -103,3 +103,32 @@ Phase 4 must not begin until every Phase 3 acceptance criterion passes.
 - Approximate IMU matches known velocity changes and angular velocity: Passed.
 - Contact sensor detects the Jolt floor contact: Passed.
 - Integrated headless sensor scenario: Passed.
+
+## Phase 4 — Raycast LiDAR
+
+Status: Complete (2026-07-26)
+
+- [x] Review Phase 4 scope and Phase 3 sensor/kernel contracts.
+- [x] Define deterministic partial/full scan geometry and configuration limits.
+- [x] Implement configurable planar LiDAR with direct Jolt physics raycasts.
+- [x] Support range limits, collision masks, scheduled scan rates, and seeded noise.
+- [x] Add optional debug-ray visualization with explicit headless suppression.
+- [x] Add fixed reference geometry for ranges and collision-layer filtering.
+- [x] Profile representative ray counts before applying a targeted optimization.
+- [x] Record repeatable 90-, 360-, and 1,440-ray benchmark results.
+- [x] Document scan fields, conventions, performance, and limitations.
+- [x] Complete focused commits and the Phase 4 acceptance report.
+
+Phase 5 must not begin until every Phase 4 acceptance criterion passes.
+
+### Acceptance result
+
+- Known obstacle ranges: Passed at 2.5000 m and 1.2500 m within 0.02 m.
+- Excluded collision layers: Passed with sensors sharing one origin.
+- Scan timing: Passed with exactly 10 scans in one simulated second at 10 Hz.
+- Optional noise: Passed with identical seeded outputs and a perturbed hit range.
+- Headless independence: Passed with visualization enabled but no mesh created.
+- Graphical visualization: Passed with the bounded reference scene.
+- Representative benchmark: Recorded for 90, 360, and 1,440 rays per scan.
+- Profile-guided optimization: Removed quadratic angle regeneration after baseline.
+- Complete repository checks: Passed with Godot 4.6.1 and Jolt.
