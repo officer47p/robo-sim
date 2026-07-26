@@ -125,6 +125,7 @@ tools/                   developer and CI commands
 - [ADR-0003: Use velocity-controlled native robot bodies](adr/0003-velocity-controlled-native-robot.md)
 - [ADR-0004: Schedule sensors from simulation time](adr/0004-simulation-timed-sensors.md)
 - [ADR-0005: Use direct physics raycasts for planar LiDAR](adr/0005-use-direct-physics-raycasts-for-lidar.md)
+- [ADR-0006: Maintain a scoped internal URDF importer](adr/0006-maintain-a-scoped-internal-urdf-importer.md)
 
 New decisions that materially constrain future implementation should be
 recorded under `docs/adr/`.
