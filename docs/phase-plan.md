@@ -75,3 +75,31 @@ Phase 3 must not begin until every Phase 2 acceptance criterion passes.
 - Exposed pose, chassis velocity, commands, joints, and wheel state: Passed.
 - Programmatic and keyboard control: Passed.
 - Graphical and headless obstacle example: Passed.
+
+## Phase 3 — Core non-visual sensors
+
+Status: Complete (2026-07-26)
+
+- [x] Review Phase 3 scope and Phase 2 robot/kernel contracts.
+- [x] Define shared simulation-time scheduling, noise, reset, and output contracts.
+- [x] Add deterministic sensor timing, seeded-noise, encoder, and IMU tests.
+- [x] Implement wheel encoder, joint-state, ground-truth pose, IMU, and contact sensors.
+- [x] Integrate sensors with the differential-drive example.
+- [x] Add a headless sensor acceptance scenario.
+- [x] Document sensor behavior, units, fidelity, and limitations.
+- [x] Complete focused commits and the Phase 3 acceptance report.
+
+Phase 4 must not begin until every Phase 3 acceptance criterion passes.
+
+### Acceptance result
+
+- Render-independent configured sensor rates: Passed.
+- Monotonic scheduled simulation timestamps: Passed.
+- Disabled sensors stop output without reenable backfill: Passed.
+- Equal seeds and reset reproduce identical noise: Passed.
+- Encoder ticks and velocities match known wheel state: Passed.
+- Joint-state order and values match robot state: Passed.
+- Ground-truth pose matches known transforms: Passed.
+- Approximate IMU matches known velocity changes and angular velocity: Passed.
+- Contact sensor detects the Jolt floor contact: Passed.
+- Integrated headless sensor scenario: Passed.
