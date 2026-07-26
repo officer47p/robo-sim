@@ -33,6 +33,8 @@ Configurations are limited to 4096 rays per scan.
 | `bias` | Constant range offset applied to hits |
 | `noise_standard_deviation` | Gaussian range noise applied to hits |
 | `random_seed` | Reproducible noise sequence seed |
+| `visualization_enabled` | Draw scan rays when a graphical display exists |
+| `visualization_color` | Unshaded debug-line color |
 
 The target can be assigned with `target_path` or `set_target()`. When the target
 is a `CollisionObject3D`, its own RID is excluded from ray queries. Rays begin
@@ -59,6 +61,17 @@ A miss reports exactly `maximum_range` and is not perturbed by bias or noise.
 A hit is measured from the true origin, then bias/noise is applied and the
 range is clamped to the configured limits. `hit_points` retain the physical
 query endpoints rather than noise-adjusted synthetic points.
+
+## Optional visualization
+
+When `visualization_enabled` is true, the sensor builds one transient
+`ImmediateMesh` of unshaded lines and refreshes it after each scan. The mesh is
+debug output only and never feeds back into measurements.
+
+The sensor detects Godot's headless display driver and does not create a mesh
+in that environment, even when the property is enabled. Disabling
+visualization or shutting down the simulation removes the mesh. The default
+differential-drive robot enables visualization for graphical runs.
 
 ## Default robot
 

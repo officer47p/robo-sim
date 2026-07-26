@@ -154,3 +154,4 @@ minimum_range = 0.1
 sensor_offset = Vector3(0, 0.16, -0.28)
 target_path = NodePath("../..")
 random_seed = 6
+visualization_enabled = true

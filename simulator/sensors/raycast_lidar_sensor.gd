@@ -11,8 +11,13 @@ const MAX_RAY_COUNT := 4096
 @export var minimum_range := 0.05
 @export var sensor_offset := Vector3.ZERO
 @export var target_path: NodePath
+@export var visualization_color := Color(0.1, 0.9, 0.35, 0.7)
+@export var visualization_enabled := false
 
 var _target: Node3D
+var _visualization_instance: MeshInstance3D
+var _visualization_material: StandardMaterial3D
+var _visualization_mesh: ImmediateMesh
 
 
 func configure_lidar(
@@ -41,6 +46,13 @@ func configure_lidar(
 
 func set_target(value: Node3D) -> void:
 	_target = value
+
+
+func is_visualization_active() -> bool:
+	return (
+		is_instance_valid(_visualization_instance)
+		and not _visualization_instance.is_queued_for_deletion()
+	)
 
 
 func get_ray_count() -> int:
@@ -123,7 +135,7 @@ func _capture_sensor_data(_timestamp: float, _context: Dictionary) -> Dictionary
 	var angle_increment := deg_to_rad(angular_resolution_degrees)
 	var angle_min := angles[0] if not angles.is_empty() else 0.0
 	var angle_max := angles[-1] if not angles.is_empty() else 0.0
-	return {
+	var scan_data := {
 		"angle_increment": angle_increment,
 		"angle_max": angle_max,
 		"angle_min": angle_min,
@@ -137,11 +149,22 @@ func _capture_sensor_data(_timestamp: float, _context: Dictionary) -> Dictionary
 		"ray_count": angles.size(),
 		"valid": can_query,
 	}
+	_update_visualization(origin, hit_points)
+	return scan_data
 
 
 func _on_sensor_initialize(_context: Dictionary) -> void:
+	_remove_visualization()
 	if not is_instance_valid(_target) and not target_path.is_empty():
 		_target = get_node_or_null(target_path) as Node3D
+
+
+func simulation_shutdown(_context: Dictionary) -> void:
+	_remove_visualization()
+
+
+func _exit_tree() -> void:
+	_remove_visualization()
 
 
 func _validate_configuration() -> bool:
@@ -193,3 +216,46 @@ func _has_integral_increment_count(field_of_view: float, angular_resolution: flo
 		return false
 	var increment_count := field_of_view / angular_resolution
 	return absf(increment_count - roundf(increment_count)) <= ANGLE_EPSILON
+
+
+func _update_visualization(origin: Vector3, endpoints: PackedVector3Array) -> void:
+	if not visualization_enabled or DisplayServer.get_name() == "headless":
+		_remove_visualization()
+		return
+	if not is_instance_valid(_target) or not _target.is_inside_tree():
+		_remove_visualization()
+		return
+
+	_ensure_visualization()
+	_visualization_material.albedo_color = visualization_color
+	_visualization_mesh.clear_surfaces()
+	_visualization_mesh.surface_begin(Mesh.PRIMITIVE_LINES, _visualization_material)
+	for endpoint in endpoints:
+		_visualization_mesh.surface_add_vertex(origin)
+		_visualization_mesh.surface_add_vertex(endpoint)
+	_visualization_mesh.surface_end()
+
+
+func _ensure_visualization() -> void:
+	if is_visualization_active():
+		return
+
+	_visualization_mesh = ImmediateMesh.new()
+	_visualization_material = StandardMaterial3D.new()
+	_visualization_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_visualization_material.no_depth_test = true
+	_visualization_instance = MeshInstance3D.new()
+	_visualization_instance.name = "%sVisualization" % sensor_name.to_pascal_case()
+	_visualization_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_visualization_instance.mesh = _visualization_mesh
+	_target.add_child(_visualization_instance)
+	_visualization_instance.top_level = true
+	_visualization_instance.global_transform = Transform3D.IDENTITY
+
+
+func _remove_visualization() -> void:
+	if is_instance_valid(_visualization_instance):
+		_visualization_instance.queue_free()
+	_visualization_instance = null
+	_visualization_material = null
+	_visualization_mesh = null
