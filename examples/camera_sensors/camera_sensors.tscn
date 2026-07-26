@@ -1,0 +1,136 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://examples/camera_sensors/camera_sensors.gd" id="1_example"]
+[ext_resource type="Script" path="res://simulator/core/simulation_kernel.gd" id="2_kernel"]
+[ext_resource type="Script" path="res://simulator/sensors/rgb_camera_sensor.gd" id="3_camera"]
+
+[sub_resource type="Environment" id="Environment_camera"]
+background_mode = 1
+background_color = Color(0.08, 0.12, 0.2, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.7, 0.76, 0.9, 1)
+ambient_light_energy = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Material_floor"]
+albedo_color = Color(0.16, 0.2, 0.24, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="Mesh_floor"]
+material = SubResource("Material_floor")
+size = Vector3(8, 0.1, 8)
+
+[sub_resource type="StandardMaterial3D" id="Material_box"]
+albedo_color = Color(0.9, 0.16, 0.08, 1)
+roughness = 0.38
+
+[sub_resource type="BoxMesh" id="Mesh_box"]
+material = SubResource("Material_box")
+size = Vector3(1.2, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.025, 0.035, 0.055, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.65, 0.95, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+
+[node name="CameraSensors" type="Node3D"]
+script = ExtResource("1_example")
+
+[node name="SimulationKernel" type="Node" parent="."]
+script = ExtResource("2_kernel")
+fixed_delta = 0.01
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_camera")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -28, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.05, 0)
+mesh = SubResource("Mesh_floor")
+
+[node name="ReferenceBox" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.5, 0)
+mesh = SubResource("Mesh_box")
+
+[node name="MainCamera" type="Camera3D" parent="."]
+position = Vector3(3.8, 2.6, 4.2)
+current = true
+
+[node name="FastCameraMount" type="Node3D" parent="."]
+position = Vector3(0, 1.1, 3)
+
+[node name="SlowCameraMount" type="Node3D" parent="."]
+position = Vector3(2.2, 1.5, 2.6)
+
+[node name="FastCamera" type="Node" parent="."]
+script = ExtResource("3_camera")
+history_capacity = 8
+sensor_name = "front_rgb"
+update_frequency_hz = 10.0
+resolution = Vector2i(160, 120)
+field_of_view_degrees = 65.0
+far_clip = 25.0
+target_path = NodePath("../FastCameraMount")
+
+[node name="SlowCamera" type="Node" parent="."]
+script = ExtResource("3_camera")
+history_capacity = 4
+sensor_name = "side_rgb"
+update_frequency_hz = 4.0
+resolution = Vector2i(80, 60)
+field_of_view_degrees = 55.0
+far_clip = 25.0
+target_path = NodePath("../SlowCameraMount")
+random_seed = 2
+
+[node name="DisabledCamera" type="Node" parent="."]
+script = ExtResource("3_camera")
+enabled = false
+sensor_name = "disabled_rgb"
+update_frequency_hz = 30.0
+target_path = NodePath("../FastCameraMount")
+random_seed = 3
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="PanelContainer" parent="Hud"]
+offset_left = 18.0
+offset_top = 18.0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Rows" type="HBoxContainer" parent="Hud/Panel"]
+theme_override_constants/separation = 12
+
+[node name="Fast" type="VBoxContainer" parent="Hud/Panel/Rows"]
+
+[node name="Title" type="Label" parent="Hud/Panel/Rows/Fast"]
+text = "Front RGB · 160×120 · 10 Hz"
+
+[node name="Preview" type="TextureRect" parent="Hud/Panel/Rows/Fast"]
+custom_minimum_size = Vector2(320, 240)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slow" type="VBoxContainer" parent="Hud/Panel/Rows"]
+
+[node name="Title" type="Label" parent="Hud/Panel/Rows/Slow"]
+text = "Side RGB · 80×60 · 4 Hz"
+
+[node name="Preview" type="TextureRect" parent="Hud/Panel/Rows/Slow"]
+custom_minimum_size = Vector2(320, 240)
+expand_mode = 1
+stretch_mode = 5

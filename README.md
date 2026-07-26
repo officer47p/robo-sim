@@ -60,6 +60,12 @@ Run the imported URDF fixture demonstration:
 godot --path . res://examples/urdf_import/urdf_import.tscn
 ```
 
+Run the independent RGB camera demonstration:
+
+```bash
+godot --path . res://examples/camera_sensors/camera_sensors.tscn
+```
+
 ## Verify
 
 Set `GODOT_BIN` if the executable is not named `godot` or `godot4`, then run:

@@ -187,6 +187,22 @@ if [[ "${urdf_example_output}" != *"URDF_EXAMPLE_TEST_OK"* ]]; then
   exit 1
 fi
 
+printf '%s\n' "Running native-headless camera behavior test..."
+camera_headless_output="$(
+  run_godot_checked \
+    --headless \
+    --path "${PROJECT_ROOT}" \
+    res://examples/camera_sensors/camera_sensors.tscn \
+    -- \
+    --camera-smoke-test
+)"
+printf '%s\n' "${camera_headless_output}"
+
+if [[ "${camera_headless_output}" != *"CAMERA_HEADLESS_TEST_OK"* ]]; then
+  printf '%s\n' "Camera headless behavior test success marker was not emitted." >&2
+  exit 1
+fi
+
 printf '%s\n' "Running non-visual sensor smoke test..."
 sensor_output="$(
   run_godot_checked \

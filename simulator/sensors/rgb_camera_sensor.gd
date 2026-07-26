@@ -70,6 +70,12 @@ func get_pending_capture_count() -> int:
 	return _pending_capture_timestamps.size()
 
 
+func get_viewport_texture() -> Texture2D:
+	if not has_render_resources():
+		return null
+	return _viewport.get_texture()
+
+
 func simulation_after_step(context: Dictionary) -> void:
 	if not _configuration_valid:
 		return
@@ -192,7 +198,6 @@ func _ensure_render_resources() -> void:
 
 	_viewport = SubViewport.new()
 	_viewport.name = "%sViewport" % sensor_name.to_pascal_case()
-	_viewport.disable_2d = true
 	_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	_viewport.size = resolution
 	add_child(_viewport)

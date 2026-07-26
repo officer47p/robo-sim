@@ -142,6 +142,21 @@ The example instances the `.urdf` path directly through the enabled editor
 importer and checks the generated links, joints, visuals, and collisions before
 emitting `URDF_EXAMPLE_TEST_OK`.
 
+### RGB camera example
+
+Launch two independently scheduled camera previews:
+
+```bash
+godot --path . res://examples/camera_sensors/camera_sensors.tscn
+```
+
+The bounded graphical check uses the same scene with
+`-- --camera-smoke-test`. It validates 160×120 at 10 Hz and 80×60 at 4 Hz,
+simulation timestamps, reference-scene pixels, and disabled-camera resource
+release. Native `--headless` mode runs a separate branch that advances exactly
+50 steps while confirming that no render resources or dummy frames are
+created.
+
 Run the integrated non-visual sensor scenario:
 
 ```bash
