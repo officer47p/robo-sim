@@ -46,6 +46,7 @@ The command fails fast and performs:
 6. A two-cycle Jolt differential-drive motion smoke test.
 7. An integrated encoder, joint-state, pose, IMU, and contact smoke test.
 8. LiDAR reference-geometry acceptance and representative ray-count benchmark.
+9. URDF parser, fixture, editor-resource, reimport, and example checks.
 
 The GDScript warning policy is configured in `project.godot`. Formatting is
 configured in `.editorconfig`: GDScript uses tabs, structured data and shell
@@ -121,6 +122,25 @@ godot --headless --path . \
 The acceptance scenario performs forward, reverse, rotate, and stop commands,
 resets the simulation, repeats the sequence, checks motion tolerances, and
 emits `ROBOT_SMOKE_TEST_OK`.
+
+### URDF import example
+
+Launch the imported differential-drive fixture:
+
+```bash
+godot --path . res://examples/urdf_import/urdf_import.tscn
+```
+
+Run its bounded headless scene check:
+
+```bash
+godot --headless --path . res://examples/urdf_import/urdf_import.tscn \
+  -- --urdf-smoke-test
+```
+
+The example instances the `.urdf` path directly through the enabled editor
+importer and checks the generated links, joints, visuals, and collisions before
+emitting `URDF_EXAMPLE_TEST_OK`.
 
 Run the integrated non-visual sensor scenario:
 

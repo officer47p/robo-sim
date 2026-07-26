@@ -53,6 +53,12 @@ Drive with **W/S** or the up/down arrows and rotate with **A/D** or the
 left/right arrows. The robot can also be controlled in GDScript with
 `set_twist_command(linear_velocity, angular_velocity)`.
 
+Run the imported URDF fixture demonstration:
+
+```bash
+godot --path . res://examples/urdf_import/urdf_import.tscn
+```
+
 ## Verify
 
 Set `GODOT_BIN` if the executable is not named `godot` or `godot4`, then run:

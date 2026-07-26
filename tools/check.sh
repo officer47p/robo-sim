@@ -167,6 +167,22 @@ if [[ "${robot_output}" != *"ROBOT_SMOKE_TEST_OK"* ]]; then
   exit 1
 fi
 
+printf '%s\n' "Running imported URDF example smoke test..."
+urdf_example_output="$(
+  run_godot_checked \
+    --headless \
+    --path "${PROJECT_ROOT}" \
+    res://examples/urdf_import/urdf_import.tscn \
+    -- \
+    --urdf-smoke-test
+)"
+printf '%s\n' "${urdf_example_output}"
+
+if [[ "${urdf_example_output}" != *"URDF_EXAMPLE_TEST_OK"* ]]; then
+  printf '%s\n' "URDF example success marker was not emitted." >&2
+  exit 1
+fi
+
 printf '%s\n' "Running non-visual sensor smoke test..."
 sensor_output="$(
   run_godot_checked \
