@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<robot name="fixture_unsupported_features">
+  <material name="textured"><texture filename="textures/unsupported.png"/></material>
+  <link name="base_link"/>
+  <link name="follower_link"/>
+  <joint name="follower_joint" type="revolute">
+    <parent link="base_link"/><child link="follower_link"/><axis xyz="0 0 1"/>
+    <limit lower="-1" upper="1" effort="1" velocity="1"/>
+    <mimic joint="reference_joint" multiplier="1"/>
+  </joint>
+  <transmission name="follower_transmission"/>
+  <gazebo reference="base_link"/>
+</robot>

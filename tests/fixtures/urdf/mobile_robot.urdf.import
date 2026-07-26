@@ -1,0 +1,16 @@
+[remap]
+
+importer="robo_sim.urdf"
+type="PackedScene"
+uid="uid://b5so1pmib2wch"
+path="res://.godot/imported/mobile_robot.urdf-4340ee10239acdaa49c15e6ef545122e.scn"
+
+[deps]
+
+source_file="res://tests/fixtures/urdf/mobile_robot.urdf"
+dest_files=["res://.godot/imported/mobile_robot.urdf-4340ee10239acdaa49c15e6ef545122e.scn"]
+
+[params]
+
+package/name=""
+package/root=""

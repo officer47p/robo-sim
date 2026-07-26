@@ -80,8 +80,17 @@ run_godot_checked \
   --headless \
   --path "${PROJECT_ROOT}" \
   --script res://tests/unit/test_lidar.gd
+run_godot_checked \
+  --headless \
+  --path "${PROJECT_ROOT}" \
+  --script res://tests/unit/test_urdf_importer.gd
 
 printf '%s\n' "Running bounded simulation integration tests..."
+run_godot_checked \
+  --headless \
+  --path "${PROJECT_ROOT}" \
+  --script res://tests/integration/urdf_editor_import_test.gd
+
 fast_output="$(
   run_godot_checked \
     --headless \

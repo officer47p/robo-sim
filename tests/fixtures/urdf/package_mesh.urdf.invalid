@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<robot name="fixture_package_mesh">
+  <link name="mesh_link">
+    <visual>
+      <geometry>
+        <mesh filename="package://fixture_pkg/meshes/tool.obj" scale="0.2 0.2 0.2"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://fixture_pkg/meshes/tool.obj" scale="0.2 0.2 0.2"/>
+      </geometry>
+    </collision>
+  </link>
+</robot>

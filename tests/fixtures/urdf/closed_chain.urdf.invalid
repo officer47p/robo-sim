@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<robot name="fixture_closed_chain">
+  <link name="link_a"/>
+  <link name="link_b"/>
+  <joint name="a_to_b" type="fixed">
+    <parent link="link_a"/><child link="link_b"/>
+  </joint>
+  <joint name="b_to_a" type="fixed">
+    <parent link="link_b"/><child link="link_a"/>
+  </joint>
+</robot>

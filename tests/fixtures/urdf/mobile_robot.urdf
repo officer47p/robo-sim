@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<robot name="fixture_diff_drive">
+  <material name="body_blue"><color rgba="0.08 0.35 0.82 1"/></material>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.08" rpy="0 0 0"/>
+      <mass value="8"/>
+      <inertia ixx="0.18" ixy="0" ixz="0" iyy="0.32" iyz="0" izz="0.42"/>
+    </inertial>
+    <visual name="base_visual">
+      <origin xyz="0 0 0.08"/>
+      <geometry><box size="0.5 0.36 0.16"/></geometry>
+      <material name="body_blue"/>
+    </visual>
+    <collision name="base_collision">
+      <origin xyz="0 0 0.08"/>
+      <geometry><box size="0.5 0.36 0.16"/></geometry>
+    </collision>
+  </link>
+  <link name="left_wheel">
+    <inertial>
+      <mass value="0.45"/>
+      <inertia ixx="0.002" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.002"/>
+    </inertial>
+    <visual name="left_wheel_visual">
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry><cylinder radius="0.1" length="0.05"/></geometry>
+    </visual>
+    <collision name="left_wheel_collision">
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry><cylinder radius="0.1" length="0.05"/></geometry>
+    </collision>
+  </link>
+  <link name="right_wheel">
+    <inertial>
+      <mass value="0.45"/>
+      <inertia ixx="0.002" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.002"/>
+    </inertial>
+    <visual name="right_wheel_visual">
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry><cylinder radius="0.1" length="0.05"/></geometry>
+    </visual>
+    <collision name="right_wheel_collision">
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry><cylinder radius="0.1" length="0.05"/></geometry>
+    </collision>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <origin xyz="0 0.205 0.1"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="12" velocity="18"/>
+  </joint>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <origin xyz="0 -0.205 0.1"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="12" velocity="18"/>
+  </joint>
+</robot>

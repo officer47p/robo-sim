@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<robot name="fixture_invalid">
+  <link name="base_link"/>
+  <link name="base_link"/>
+  <joint name="unsupported_joint" type="planar">
+    <parent link="base_link"/><child link="missing_link"/>
+  </joint>
+</robot>

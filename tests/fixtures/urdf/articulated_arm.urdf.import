@@ -1,0 +1,16 @@
+[remap]
+
+importer="robo_sim.urdf"
+type="PackedScene"
+uid="uid://b7andhgxq5mfm"
+path="res://.godot/imported/articulated_arm.urdf-7a994b17ee708647b8a85e5bb18c2a2e.scn"
+
+[deps]
+
+source_file="res://tests/fixtures/urdf/articulated_arm.urdf"
+dest_files=["res://.godot/imported/articulated_arm.urdf-7a994b17ee708647b8a85e5bb18c2a2e.scn"]
+
+[params]
+
+package/name=""
+package/root=""

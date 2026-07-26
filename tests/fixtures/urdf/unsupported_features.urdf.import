@@ -1,0 +1,16 @@
+[remap]
+
+importer="robo_sim.urdf"
+type="PackedScene"
+uid="uid://d4xdk1yghyf"
+path="res://.godot/imported/unsupported_features.urdf-d86175135fe40c122a3193dc092af577.scn"
+
+[deps]
+
+source_file="res://tests/fixtures/urdf/unsupported_features.urdf"
+dest_files=["res://.godot/imported/unsupported_features.urdf-d86175135fe40c122a3193dc092af577.scn"]
+
+[params]
+
+package/name=""
+package/root=""
