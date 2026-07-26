@@ -141,6 +141,14 @@ func _test_disabled_camera_does_not_backfill() -> void:
 	sensor._complete_rendered_frame(Image.create(320, 240, false, Image.FORMAT_RGBA8))
 	_expect_equal(sensor.measurement_count, 1, "reenabled camera should publish only the new sample")
 	_expect_approx(sensor.last_measurement["timestamp"], 0.3, "reenable should not backfill")
+
+	_advance_sensor(clock, sensor, 10)
+	_expect_equal(sensor.get_pending_capture_count(), 1, "next frame should await rendering")
+	sensor.enabled = false
+	_advance_sensor(clock, sensor, 1)
+	_expect_equal(sensor.get_pending_capture_count(), 0, "disabling should discard pending capture work")
+	_expect_equal(sensor.dropped_frame_count, 1, "discarded pending frame should be counted")
+	_expect_equal(sensor.measurement_count, 1, "discarded frame should not publish")
 	sensor.free()
 
 
