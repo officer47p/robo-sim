@@ -50,9 +50,11 @@ whose velocity controller is a simulation participant.
 
 ### Sensors
 
-`simulator/sensors/` will own update scheduling and sensor implementations.
-Sensor timestamps come from simulation time rather than wall-clock or render
-time.
+`simulator/sensors/` owns update scheduling, seeded noise, measurement
+envelopes, and sensor implementations. Sensor timestamps come from scheduled
+simulation time rather than wall-clock or render time. Sensors are lifecycle
+participants and therefore reset their schedule and pseudo-random sequence with
+the simulation.
 
 ### Scenarios
 
@@ -120,6 +122,7 @@ tools/                   developer and CI commands
 - [ADR-0001: Use Godot 4.6 and Jolt](adr/0001-use-godot-and-jolt.md)
 - [ADR-0002: Use a step-count-based simulation kernel](adr/0002-simulation-kernel-timing.md)
 - [ADR-0003: Use velocity-controlled native robot bodies](adr/0003-velocity-controlled-native-robot.md)
+- [ADR-0004: Schedule sensors from simulation time](adr/0004-simulation-timed-sensors.md)
 
 New decisions that materially constrain future implementation should be
 recorded under `docs/adr/`.
