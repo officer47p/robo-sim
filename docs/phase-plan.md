@@ -209,3 +209,21 @@ Phase 7 must not begin until every Phase 6 acceptance criterion passes.
   maintainable renderer-neutral metric depth-buffer readback.
 - Automated coverage: Passed with 50 focused camera assertions and the
   complete repository check suite on Godot 4.6.1 with Jolt.
+
+## Phase 7 — ROS 2 bridge
+
+Status: In progress (2026-07-26)
+
+- [x] Review Phase 7 scope, simulator control/state APIs, and local ROS tooling.
+- [x] Define the versioned external bridge and coordinate-conversion architecture.
+- [ ] Add deterministic protocol, conversion, and command-dispatch tests.
+- [ ] Implement the loopback bridge server and dependency-free Python client.
+- [ ] Publish clock, transforms, joint state, odometry, LiDAR, and camera data.
+- [ ] Subscribe to differential-drive and supported joint-velocity commands.
+- [ ] Add reset, pause/resume, and single-step services.
+- [ ] Verify transport reset behavior and Python-driven robot motion.
+- [ ] Validate the optional ROS 2 package in a supported environment.
+- [ ] Document setup, APIs, ROS mappings, security, and actuator limitations.
+- [ ] Complete focused commits and the Phase 7 acceptance report.
+
+Phase 8 must not begin until every Phase 7 acceptance criterion passes.

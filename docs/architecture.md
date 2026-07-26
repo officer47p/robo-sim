@@ -65,9 +65,11 @@ execution, and batch orchestration.
 
 ### Transport
 
-`simulator/transport/` will expose simulator state and control operations over
-a small transport-neutral protocol. ROS 2 support is initially expected to be
-an external bridge so the simulator remains runnable without ROS installed.
+`simulator/transport/` exposes simulator state and control operations over a
+versioned transport-neutral protocol. The first transport is loopback
+newline-delimited JSON over TCP. A dependency-free Python client consumes the
+same protocol as the separately installed `rclpy` adapter, so the simulator
+remains runnable without Python or ROS installed.
 
 ### Import tooling
 
@@ -130,6 +132,7 @@ tools/                   developer and CI commands
 - [ADR-0005: Use direct physics raycasts for planar LiDAR](adr/0005-use-direct-physics-raycasts-for-lidar.md)
 - [ADR-0006: Maintain a scoped internal URDF importer](adr/0006-maintain-a-scoped-internal-urdf-importer.md)
 - [ADR-0007: Use on-demand SubViewports for RGB cameras](adr/0007-use-on-demand-subviewports-for-cameras.md)
+- [ADR-0008: Use an external versioned bridge for Python and ROS 2](adr/0008-use-an-external-versioned-bridge.md)
 
 New decisions that materially constrain future implementation should be
 recorded under `docs/adr/`.
