@@ -70,8 +70,10 @@ an external bridge so the simulator remains runnable without ROS installed.
 
 ### Import tooling
 
-`addons/` will contain editor integrations such as the future URDF importer.
-Imported visual and collision geometry will remain separate.
+`addons/robo_sim_urdf/` contains the enabled URDF `EditorImportPlugin`, its
+render-independent parser, explicit coordinate conversion, and scene builder.
+Each source becomes one replaceable `PackedScene`; imported visual and
+collision geometry remain separate.
 
 ## Runtime lifecycle
 
