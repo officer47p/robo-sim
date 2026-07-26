@@ -132,3 +132,41 @@ Phase 5 must not begin until every Phase 4 acceptance criterion passes.
 - Representative benchmark: Recorded for 90, 360, and 1,440 rays per scan.
 - Profile-guided optimization: Removed quadratic angle regeneration after baseline.
 - Complete repository checks: Passed with Godot 4.6.1 and Jolt.
+
+## Phase 5 — URDF importer MVP
+
+Status: Complete (2026-07-26)
+
+- [x] Review Phase 5 scope and the existing scene, physics, and import boundaries.
+- [x] Evaluate the available community importer and record the internal implementation decision.
+- [x] Define the supported URDF subset, coordinate conversion, and stable diagnostics.
+- [x] Import link visual, collision, mass, and inertia data into separated scene branches.
+- [x] Import fixed, revolute, continuous, and prismatic joints with axes and limits.
+- [x] Enable editor import and stable reimport without duplicate generated nodes.
+- [x] Add differential-drive and articulated-arm fixtures with common primitive and OBJ geometry.
+- [x] Add invalid and unsupported-feature fixtures with actionable diagnostics.
+- [x] Add a bounded graphical and headless URDF import demonstration.
+- [x] Document the workflow, supported subset, design decision, and limitations.
+- [x] Complete focused commits and the Phase 5 acceptance report.
+
+Phase 6 must not begin until every Phase 5 acceptance criterion passes.
+
+### Acceptance result
+
+- Differential-drive fixture: Passed with three links, two continuous joints,
+  separated visual/collision branches, and imported inertial data.
+- Articulated-arm fixture: Passed with four links, fixed/revolute/prismatic
+  joints, converted axes, enforced limits, and imported OBJ geometry.
+- Invalid inputs: Passed with stable diagnostics for malformed semantics,
+  unknown links, unsupported joint types, and closed chains.
+- Unsupported features: Passed with clear warnings for Gazebo extensions,
+  transmissions, mimic behavior, and textures.
+- Package mesh resolution: Passed for explicit mappings and clear unmapped
+  package diagnostics.
+- Repeatable reimport: Passed after importing the same fixture twice with one
+  generated robot, three links, and two joints.
+- Editor resource import: Passed by loading both `.urdf` fixtures as packed
+  scenes through the enabled import plugin.
+- Example scene: Passed in bounded headless and graphical runs.
+- Automated coverage: Passed with 58 focused URDF assertions and the complete
+  repository check suite on Godot 4.6.1 with Jolt.

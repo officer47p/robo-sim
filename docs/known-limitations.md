@@ -1,9 +1,20 @@
 # Known limitations
 
-Phase 4 provides deterministic simulation timing, one native
-differential-drive robot, core sensors, and planar physics-raycast LiDAR.
+Phase 5 provides deterministic simulation timing, one native
+differential-drive robot, core sensors, planar physics-raycast LiDAR, and a
+scoped URDF scene importer.
 
-- No URDF import is available.
+- URDF import supports a single open link tree with fixed, revolute,
+  continuous, and prismatic joints. Closed chains and soft bodies are rejected.
+- Gazebo extensions, transmissions, mimic behavior, and complex material or
+  texture definitions are diagnosed but not imported.
+- Imported physical joints use `Generic6DOFJoint3D` constraints without
+  actuator or motor behavior.
+- Complete URDF inertia data is preserved as metadata, but Jolt receives the
+  diagonal link-frame approximation. Off-diagonal inertia terms and rotated
+  inertial frames produce warnings.
+- `package://` mesh paths require explicit package-root mappings. External mesh
+  paths that escape the project are rejected.
 - No scenario format, recording, or batch execution is available.
 - No camera output or rendering contract is defined.
 - No ROS 2 or other external transport is implemented.
@@ -46,5 +57,5 @@ differential-drive robot, core sensors, and planar physics-raycast LiDAR.
 - Jolt and Godot's real-time rigid-body pipeline are not intended to reproduce
   a high-fidelity engineering dynamics solver.
 
-The next recommended milestone is Phase 5: a deliberately limited URDF
-importer MVP with clear validation and unsupported-feature diagnostics.
+The next recommended milestone is Phase 6: camera sensors and rendering
+contracts.
