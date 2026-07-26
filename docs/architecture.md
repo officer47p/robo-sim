@@ -54,7 +54,8 @@ whose velocity controller is a simulation participant.
 envelopes, and sensor implementations. Sensor timestamps come from scheduled
 simulation time rather than wall-clock or render time. Sensors are lifecycle
 participants and therefore reset their schedule and pseudo-random sequence with
-the simulation.
+the simulation. Perception sensors query physics directly; their measurement
+path does not depend on rendering.
 
 ### Scenarios
 
@@ -123,6 +124,7 @@ tools/                   developer and CI commands
 - [ADR-0002: Use a step-count-based simulation kernel](adr/0002-simulation-kernel-timing.md)
 - [ADR-0003: Use velocity-controlled native robot bodies](adr/0003-velocity-controlled-native-robot.md)
 - [ADR-0004: Schedule sensors from simulation time](adr/0004-simulation-timed-sensors.md)
+- [ADR-0005: Use direct physics raycasts for planar LiDAR](adr/0005-use-direct-physics-raycasts-for-lidar.md)
 
 New decisions that materially constrain future implementation should be
 recorded under `docs/adr/`.

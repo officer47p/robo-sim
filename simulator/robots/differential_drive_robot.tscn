@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://simulator/robots/differential_drive_robot.gd" id="1_robot"]
 [ext_resource type="Script" path="res://simulator/robots/robot_link.gd" id="2_link"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://simulator/sensors/ground_truth_pose_sensor.gd" id="8_pose"]
 [ext_resource type="Script" path="res://simulator/sensors/imu_sensor.gd" id="9_imu"]
 [ext_resource type="Script" path="res://simulator/sensors/contact_sensor.gd" id="10_contact"]
+[ext_resource type="Script" path="res://simulator/sensors/raycast_lidar_sensor.gd" id="11_lidar"]
 
 [sub_resource type="StandardMaterial3D" id="Material_chassis"]
 albedo_color = Color(0.08, 0.42, 0.78, 1)
@@ -139,3 +140,17 @@ history_capacity = 256
 sensor_name = "contact"
 target_path = NodePath("../..")
 random_seed = 5
+
+[node name="Lidar" type="Node" parent="Sensors"]
+script = ExtResource("11_lidar")
+history_capacity = 64
+sensor_name = "lidar"
+update_frequency_hz = 10.0
+angular_resolution_degrees = 5.0
+collision_mask = 1
+field_of_view_degrees = 270.0
+maximum_range = 8.0
+minimum_range = 0.1
+sensor_offset = Vector3(0, 0.16, -0.28)
+target_path = NodePath("../..")
+random_seed = 6

@@ -1,4 +1,4 @@
-# Non-visual sensors
+# Sensors
 
 ## Shared contract
 
@@ -77,6 +77,14 @@ first sample uses velocity captured at sensor initialization or reset.
 publishes the raw number of colliding bodies, sorted body names/entity IDs, and
 a scalar `contact_signal` to which configured bias/noise is applied.
 
+## Physics-raycast LiDAR
+
+`RaycastLidarSensor` publishes planar ranges from direct Jolt physics queries.
+It supports configurable field of view, angular resolution, range limits,
+collision masks, local mounting offset, scan frequency, and seeded range
+noise. See [Physics-raycast LiDAR](lidar.md) for scan geometry and the complete
+measurement schema.
+
 ## Default robot sensors
 
 The native differential-drive robot includes:
@@ -88,6 +96,7 @@ The native differential-drive robot includes:
 | Ground-truth pose | 20 Hz |
 | IMU | 50 Hz |
 | Contact | 10 Hz |
+| LiDAR | 10 Hz |
 
 Each sensor is available below the robot's `Sensors` node and can be disabled
 or reconfigured independently before simulation initialization.

@@ -1,0 +1,67 @@
+# Physics-raycast LiDAR
+
+`RaycastLidarSensor` is a planar range sensor backed by Godot/Jolt physics
+raycasts. It uses the shared `SimulationSensor` scheduler, so scan timestamps,
+enable/disable behavior, reset, seeded noise, and history follow the same
+simulation-time contract as the other sensors.
+
+## Scan geometry
+
+The scan plane is the target node's local XZ plane. Zero radians points along
+Godot's local forward axis (`-Z`), and positive angles rotate around local
+`+Y`. `sensor_offset` moves the ray origin in the target's local coordinates.
+
+A partial field of view includes both endpoints. For example, 180 degrees at
+45-degree resolution produces `[-90, -45, 0, 45, 90]`. A 360-degree scan omits
+the duplicate positive endpoint, so 360 degrees at 90-degree resolution
+produces `[-180, -90, 0, 90]`.
+
+The field of view must contain an integral number of angular increments.
+Configurations are limited to 4096 rays per scan.
+
+## Configuration
+
+| Property | Meaning |
+| --- | --- |
+| `field_of_view_degrees` | Angular extent in `(0, 360]` degrees |
+| `angular_resolution_degrees` | Positive angle between adjacent rays |
+| `minimum_range` | Nonnegative ray start distance in meters |
+| `maximum_range` | Ray end distance in meters, greater than the minimum |
+| `update_frequency_hz` | Scans per simulated second |
+| `collision_mask` | Physics layers that can return a hit |
+| `sensor_offset` | Local mounting offset from the target |
+| `bias` | Constant range offset applied to hits |
+| `noise_standard_deviation` | Gaussian range noise applied to hits |
+| `random_seed` | Reproducible noise sequence seed |
+
+The target can be assigned with `target_path` or `set_target()`. When the target
+is a `CollisionObject3D`, its own RID is excluded from ray queries. Rays begin
+at `minimum_range`, so nearer geometry is not reported.
+
+## Measurement data
+
+Each measurement envelope contains these `data` fields:
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `angle_min`, `angle_max` | `float` | First and last ray angle in radians |
+| `angle_increment` | `float` | Angular spacing in radians |
+| `minimum_range`, `maximum_range` | `float` | Configured limits in meters |
+| `collision_mask` | `int` | Physics mask used for the scan |
+| `origin` | `Vector3` | Global scan origin |
+| `ray_count` | `int` | Number of ranges |
+| `ranges` | `PackedFloat32Array` | Range per ray in meters |
+| `hit_flags` | `PackedByteArray` | One for a hit, zero for no hit |
+| `hit_points` | `PackedVector3Array` | Global hit or maximum-range endpoints |
+| `valid` | `bool` | Whether a target/world was available for queries |
+
+A miss reports exactly `maximum_range` and is not perturbed by bias or noise.
+A hit is measured from the true origin, then bias/noise is applied and the
+range is clamped to the configured limits. `hit_points` retain the physical
+query endpoints rather than noise-adjusted synthetic points.
+
+## Default robot
+
+The differential-drive robot mounts a 270-degree, 5-degree-resolution LiDAR at
+10 Hz. It uses collision layer 1, ranges from 0.1 to 8 meters, and exposes the
+sensor at `Sensors/Lidar`.
