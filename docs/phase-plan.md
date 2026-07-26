@@ -170,3 +170,19 @@ Phase 6 must not begin until every Phase 5 acceptance criterion passes.
 - Example scene: Passed in bounded headless and graphical runs.
 - Automated coverage: Passed with 58 focused URDF assertions and the complete
   repository check suite on Godot 4.6.1 with Jolt.
+
+## Phase 6 — Camera sensors
+
+Status: In progress (2026-07-26)
+
+- [x] Review Phase 6 scope and the existing simulation-timed sensor contract.
+- [x] Define the dedicated-viewport and asynchronous frame-delivery architecture.
+- [x] Evaluate maintainable depth output for the selected Compatibility renderer.
+- [ ] Add deterministic camera configuration, scheduling, and dimension tests.
+- [ ] Implement independently scheduled RGB camera sensors.
+- [ ] Disable render resources when cameras or rendering are unavailable.
+- [ ] Add bounded graphical and headless camera verification scenes.
+- [ ] Document the measurement schema, platform behavior, and fidelity limits.
+- [ ] Complete focused commits and the Phase 6 acceptance report.
+
+Phase 7 must not begin until every Phase 6 acceptance criterion passes.

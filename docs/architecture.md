@@ -54,8 +54,9 @@ whose velocity controller is a simulation participant.
 envelopes, and sensor implementations. Sensor timestamps come from scheduled
 simulation time rather than wall-clock or render time. Sensors are lifecycle
 participants and therefore reset their schedule and pseudo-random sequence with
-the simulation. Perception sensors query physics directly; their measurement
-path does not depend on rendering.
+the simulation. Physics-backed perception sensors query the active physics
+space directly. RGB sensors request on-demand dedicated-viewport renders and
+deliver completed frames outside physics callbacks.
 
 ### Scenarios
 
@@ -128,6 +129,7 @@ tools/                   developer and CI commands
 - [ADR-0004: Schedule sensors from simulation time](adr/0004-simulation-timed-sensors.md)
 - [ADR-0005: Use direct physics raycasts for planar LiDAR](adr/0005-use-direct-physics-raycasts-for-lidar.md)
 - [ADR-0006: Maintain a scoped internal URDF importer](adr/0006-maintain-a-scoped-internal-urdf-importer.md)
+- [ADR-0007: Use on-demand SubViewports for RGB cameras](adr/0007-use-on-demand-subviewports-for-cameras.md)
 
 New decisions that materially constrain future implementation should be
 recorded under `docs/adr/`.
