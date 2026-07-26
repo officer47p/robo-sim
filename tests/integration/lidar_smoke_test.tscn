@@ -1,0 +1,90 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://tests/integration/lidar_smoke_test.gd" id="1_test"]
+[ext_resource type="Script" path="res://simulator/core/simulation_kernel.gd" id="2_kernel"]
+[ext_resource type="Script" path="res://simulator/sensors/raycast_lidar_sensor.gd" id="3_lidar"]
+
+[sub_resource type="BoxShape3D" id="Shape_layer_one"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_layer_two"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="LidarSmokeTest" type="Node3D"]
+script = ExtResource("1_test")
+
+[node name="SimulationKernel" type="Node" parent="."]
+process_physics_priority = -100
+script = ExtResource("2_kernel")
+auto_initialize = false
+
+[node name="ScanOrigin" type="Marker3D" parent="."]
+position = Vector3(0, 1, 0)
+
+[node name="LayerOneLidar" type="Node" parent="."]
+script = ExtResource("3_lidar")
+history_capacity = 16
+sensor_name = "layer_one_lidar"
+update_frequency_hz = 10.0
+angular_resolution_degrees = 45.0
+collision_mask = 1
+field_of_view_degrees = 90.0
+maximum_range = 8.0
+minimum_range = 0.1
+target_path = NodePath("../ScanOrigin")
+visualization_enabled = true
+
+[node name="LayerTwoLidar" type="Node" parent="."]
+script = ExtResource("3_lidar")
+history_capacity = 16
+sensor_name = "layer_two_lidar"
+update_frequency_hz = 10.0
+angular_resolution_degrees = 45.0
+collision_mask = 2
+field_of_view_degrees = 90.0
+maximum_range = 8.0
+minimum_range = 0.1
+target_path = NodePath("../ScanOrigin")
+visualization_enabled = true
+
+[node name="NoisyLidarA" type="Node" parent="."]
+script = ExtResource("3_lidar")
+history_capacity = 16
+noise_standard_deviation = 0.05
+random_seed = 77
+sensor_name = "noisy_lidar_a"
+update_frequency_hz = 10.0
+angular_resolution_degrees = 45.0
+collision_mask = 1
+field_of_view_degrees = 90.0
+maximum_range = 8.0
+minimum_range = 0.1
+target_path = NodePath("../ScanOrigin")
+
+[node name="NoisyLidarB" type="Node" parent="."]
+script = ExtResource("3_lidar")
+history_capacity = 16
+noise_standard_deviation = 0.05
+random_seed = 77
+sensor_name = "noisy_lidar_b"
+update_frequency_hz = 10.0
+angular_resolution_degrees = 45.0
+collision_mask = 1
+field_of_view_degrees = 90.0
+maximum_range = 8.0
+minimum_range = 0.1
+target_path = NodePath("../ScanOrigin")
+
+[node name="LayerOneObstacle" type="StaticBody3D" parent="."]
+position = Vector3(0, 1, -3)
+collision_layer = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LayerOneObstacle"]
+shape = SubResource("Shape_layer_one")
+
+[node name="LayerTwoObstacle" type="StaticBody3D" parent="."]
+position = Vector3(0, 1, -1.5)
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LayerTwoObstacle"]
+shape = SubResource("Shape_layer_two")

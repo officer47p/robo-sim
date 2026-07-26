@@ -76,6 +76,10 @@ run_godot_checked \
   --headless \
   --path "${PROJECT_ROOT}" \
   --script res://tests/unit/test_sensors.gd
+run_godot_checked \
+  --headless \
+  --path "${PROJECT_ROOT}" \
+  --script res://tests/unit/test_lidar.gd
 
 printf '%s\n' "Running bounded simulation integration tests..."
 fast_output="$(
@@ -165,6 +169,20 @@ printf '%s\n' "${sensor_output}"
 
 if [[ "${sensor_output}" != *"SENSOR_SMOKE_TEST_OK"* ]]; then
   printf '%s\n' "Sensor smoke-test success marker was not emitted." >&2
+  exit 1
+fi
+
+printf '%s\n' "Running physics-raycast LiDAR smoke test..."
+lidar_output="$(
+  run_godot_checked \
+    --headless \
+    --path "${PROJECT_ROOT}" \
+    res://tests/integration/lidar_smoke_test.tscn
+)"
+printf '%s\n' "${lidar_output}"
+
+if [[ "${lidar_output}" != *"LIDAR_SMOKE_TEST_OK"* ]]; then
+  printf '%s\n' "LiDAR smoke-test success marker was not emitted." >&2
   exit 1
 fi
 
