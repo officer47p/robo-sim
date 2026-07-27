@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "invalid-unknown-field",
+  "seed": 1,
+  "world": {
+    "scene": "res://examples/scenarios/worlds/obstacle_world.tscn"
+  },
+  "robot": {
+    "scene": "res://simulator/robots/differential_drive_robot.tscn",
+    "entity_id": "robot.base",
+    "translation": [0.0, 0.24, 1.0],
+    "rotation_degrees": [0.0, 0.0, 0.0]
+  },
+  "physics": {
+    "fixed_delta": 0.02
+  },
+  "duration": 1.0,
+  "unsupported": true
+}

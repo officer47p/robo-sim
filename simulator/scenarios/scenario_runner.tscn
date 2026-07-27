@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://simulator/scenarios/scenario_runner.gd" id="1_runner"]
+[ext_resource type="Script" path="res://simulator/core/simulation_kernel.gd" id="2_kernel"]
+
+[node name="ScenarioRunner" type="Node"]
+script = ExtResource("1_runner")
+
+[node name="SimulationKernel" type="Node" parent="."]
+process_physics_priority = -100
+script = ExtResource("2_kernel")
+auto_initialize = false
+
+[node name="Contents" type="Node3D" parent="."]

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": "obstacle-recording",
+  "seed": 1200,
+  "world": {
+    "scene": "res://examples/scenarios/worlds/obstacle_world.tscn"
+  },
+  "robot": {
+    "scene": "res://simulator/robots/differential_drive_robot.tscn",
+    "entity_id": "robot.base",
+    "translation": [0.0, 0.24, 1.0],
+    "rotation_degrees": [0.0, 0.0, 0.0]
+  },
+  "physics": {
+    "fixed_delta": 0.02
+  },
+  "duration": 1.0,
+  "sensors": {
+    "ground_truth_pose": {
+      "enabled": true,
+      "update_frequency_hz": 20.0,
+      "noise_standard_deviation": 0.001
+    },
+    "lidar": {
+      "enabled": true,
+      "update_frequency_hz": 10.0,
+      "noise_standard_deviation": 0.005,
+      "field_of_view_degrees": 270.0,
+      "angular_resolution_degrees": 5.0,
+      "minimum_range": 0.1,
+      "maximum_range": 8.0,
+      "collision_mask": 1,
+      "visualization_enabled": false
+    },
+    "rgb_camera": {
+      "enabled": false
+    }
+  },
+  "recording": {
+    "enabled": true,
+    "file": "obstacle-recording.jsonl"
+  }
+}

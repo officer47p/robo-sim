@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(12, 0.1, 12)
+
+[sub_resource type="BoxShape3D" id="ObstacleShape"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="ObstacleMesh"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="ObstacleMaterial"]
+albedo_color = Color(0.88, 0.22, 0.08, 1)
+
+[node name="ObstacleWorld" type="Node3D"]
+
+[node name="Floor" type="StaticBody3D" parent="." groups=["simulator_entity"]]
+metadata/simulator_entity_id = "world.floor"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+position = Vector3(0, -0.05, 0)
+shape = SubResource("FloorShape")
+
+[node name="Obstacle" type="StaticBody3D" parent="." groups=["simulator_entity"]]
+position = Vector3(0, 0.5, -2)
+metadata/simulator_entity_id = "world.obstacle"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle"]
+shape = SubResource("ObstacleShape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle"]
+material_override = SubResource("ObstacleMaterial")
+mesh = SubResource("ObstacleMesh")
