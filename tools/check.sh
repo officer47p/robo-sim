@@ -92,6 +92,10 @@ run_godot_checked \
   --headless \
   --path "${PROJECT_ROOT}" \
   --script res://tests/unit/test_urdf_importer.gd
+run_godot_checked \
+  --headless \
+  --path "${PROJECT_ROOT}" \
+  --script res://tests/unit/test_scenarios.gd
 
 printf '%s\n' "Running Python client unit tests..."
 PYTHONPATH="${PROJECT_ROOT}/python" \
