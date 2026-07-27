@@ -97,6 +97,12 @@ printf '%s\n' "Running Python client unit tests..."
 PYTHONPATH="${PROJECT_ROOT}/python" \
   python3 -m unittest discover -s "${PROJECT_ROOT}/python/tests" -v
 
+printf '%s\n' "Running ROS-independent adapter mapping tests..."
+PYTHONPATH="${PROJECT_ROOT}/ros2/robo_sim_ros2" \
+  python3 -m unittest discover \
+    -s "${PROJECT_ROOT}/ros2/robo_sim_ros2/test" \
+    -v
+
 printf '%s\n' "Running bounded simulation integration tests..."
 run_godot_checked \
   --headless \

@@ -10,8 +10,10 @@ var _smoke_test_requested := false
 
 
 func _ready() -> void:
-	var requested_port := _parse_bridge_port(OS.get_cmdline_user_args())
-	_smoke_test_requested = SMOKE_TEST_ARGUMENT in OS.get_cmdline_user_args()
+	var arguments := OS.get_cmdline_user_args()
+	var requested_port := _parse_bridge_port(arguments)
+	_smoke_test_requested = SMOKE_TEST_ARGUMENT in arguments
+	bridge.bind_address = _parse_bridge_bind(arguments)
 	bridge.listen_port = requested_port
 	bridge.request_processed.connect(_on_request_processed)
 
@@ -60,6 +62,13 @@ func _parse_bridge_port(arguments: PackedStringArray) -> int:
 			if parsed >= 1 and parsed <= 65535:
 				return parsed
 	return DEFAULT_BRIDGE_PORT
+
+
+func _parse_bridge_bind(arguments: PackedStringArray) -> String:
+	for index in arguments.size():
+		if arguments[index] == "--bridge-bind" and index + 1 < arguments.size():
+			return arguments[index + 1]
+	return "127.0.0.1"
 
 
 func _fail(message: String) -> void:
