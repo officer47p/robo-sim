@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "scenarios": [
+    "res://examples/scenarios/obstacle_recording.json",
+    "res://examples/scenarios/obstacle_recording.json"
+  ]
+}

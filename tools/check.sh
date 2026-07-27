@@ -268,4 +268,8 @@ PYTHONPATH="${PROJECT_ROOT}/python" \
   GODOT_BIN="${GODOT_EXECUTABLE}" \
   python3 "${PROJECT_ROOT}/tests/integration/bridge_tcp_integration.py"
 
+printf '%s\n' "Running reproducible scenario batch integration test..."
+GODOT_BIN="${GODOT_EXECUTABLE}" \
+  python3 "${PROJECT_ROOT}/tests/integration/scenario_integration.py"
+
 printf '%s\n' "All checks passed."
