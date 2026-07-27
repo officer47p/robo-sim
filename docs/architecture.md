@@ -60,8 +60,10 @@ deliver completed frames outside physics callbacks.
 
 ### Scenarios
 
-`simulator/scenarios/` will own versioned configuration, validation, seeded
-execution, and batch orchestration.
+`simulator/scenarios/` owns strict versioned configuration, validation,
+project-scene composition, seeded sensor configuration, exact-duration
+execution, and JSONL recording. Process-isolated batch orchestration stays in
+`tools/` so each experiment receives a fresh Godot runtime.
 
 ### Transport
 
@@ -122,7 +124,7 @@ python/                  dependency-free external client SDK
 ros2/                    optional external ROS 2 packages
 simulator/               runtime implementation
 tests/                   unit, integration, and fixture data
-tools/                   developer and CI commands
+tools/                   developer, CI, and batch orchestration commands
 ```
 
 ## Decisions

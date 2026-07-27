@@ -1,9 +1,10 @@
 # Known limitations
 
-Phase 7 provides deterministic simulation timing, one native
+Phase 8 provides deterministic simulation timing, one native
 differential-drive robot, core sensors, planar physics-raycast LiDAR, and a
 scoped URDF scene importer with independently scheduled RGB cameras, Python
-control, and an optional external ROS 2 adapter.
+control, an optional external ROS 2 adapter, and reproducible recorded
+scenarios.
 
 - URDF import supports a single open link tree with fixed, revolute,
   continuous, and prismatic joints. Closed chains and soft bodies are rejected.
@@ -16,7 +17,17 @@ control, and an optional external ROS 2 adapter.
   inertial frames produce warnings.
 - `package://` mesh paths require explicit package-root mappings. External mesh
   paths that escape the project are rejected.
-- No versioned scenario format, recording, or batch execution is available.
+- Scenario version 1 supports one project-local `RobotBase` scene and one world
+  scene. It does not instantiate passive URDF-generated roots as controllable
+  runtime robots.
+- Scenarios do not contain controller programs, command timelines, triggers,
+  multi-robot composition, or dynamic spawning.
+- JSONL recording flushes every state and sensor record. It favors
+  inspectability and recovery over high-rate logging throughput.
+- RGB pixel bytes are omitted from scenario recordings. Images remain
+  available through live bridge consumers when graphical rendering is active.
+- Batch execution starts one Godot process per run. This provides isolation but
+  adds startup time.
 - Native `--headless` mode disables Godot rendering, so RGB cameras allocate no
   viewport and publish no pixel frames in that mode.
 - Approximate depth camera output is not implemented. The Compatibility
@@ -76,5 +87,5 @@ control, and an optional external ROS 2 adapter.
 - Jolt and Godot's real-time rigid-body pipeline are not intended to reproduce
   a high-fidelity engineering dynamics solver.
 
-The next recommended milestone is Phase 8: versioned scenarios, recordings,
-and reproducible headless batches.
+The next recommended milestone is generic runtime URDF actuation, followed by
+Phase 9 profiling and release hardening.

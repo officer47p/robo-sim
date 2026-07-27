@@ -249,17 +249,38 @@ Phase 8 must not begin until every Phase 7 acceptance criterion passes.
 
 ## Phase 8 — Scenarios and reproducibility
 
-Status: In progress (2026-07-27)
+Status: Complete (2026-07-27)
 
 - [x] Review Phase 8 scope and existing kernel, sensor, CLI, and scene APIs.
 - [x] Define versioned JSON scenarios, JSONL recordings, and process-isolated batches.
-- [ ] Add deterministic schema, validation, encoding, and CLI tests.
-- [ ] Implement world selection, robot placement, physics, seed, and sensor configuration.
-- [ ] Record normalized configuration, timestamped robot state, and sensor output.
-- [ ] Add exact-duration headless scenario execution.
-- [ ] Add process-isolated batch execution.
-- [ ] Add valid, invalid, and reproducibility fixtures.
-- [ ] Document usage, output, security, performance, and supported scope.
-- [ ] Complete focused commits and the Phase 8 acceptance report.
+- [x] Add deterministic schema, validation, encoding, and CLI tests.
+- [x] Implement world selection, robot placement, physics, seed, and sensor configuration.
+- [x] Record normalized configuration, timestamped robot state, and sensor output.
+- [x] Add exact-duration headless scenario execution.
+- [x] Add process-isolated batch execution.
+- [x] Add valid, invalid, and reproducibility fixtures.
+- [x] Document usage, output, security, performance, and supported scope.
+- [x] Complete focused commits and the Phase 8 acceptance report.
 
 Phase 9 must not begin until every Phase 8 acceptance criterion passes.
+
+### Acceptance result
+
+- Editor-independent execution: Passed with a project-local JSON scenario and
+  dedicated headless runner.
+- World and robot composition: Passed with an obstacle world, native
+  differential-drive scene, explicit entity ID, and configured placement.
+- Exact duration: Passed with 50 real-time Jolt steps at 0.02 seconds and a
+  final simulation timestamp of exactly 1.0 second.
+- Sensor configuration: Passed for global seed derivation, scheduled rates,
+  noise, LiDAR geometry/ranges, and disabled headless camera output.
+- Recording: Passed with embedded normalized configuration, 50 timestamped
+  robot states, 165 scheduled sensor records, and completion metadata.
+- Seeded reproducibility: Passed with two fresh Godot processes producing
+  byte-identical 129,526-byte JSONL recordings.
+- Invalid configuration: Passed with unknown fields rejected at status 2
+  before simulation initialization.
+- Batch execution: Passed with two process-isolated runs, separate output
+  directories, persisted manifest, and per-run result metadata.
+- Automated coverage: Passed with 25 focused scenario assertions and the
+  complete Godot, Python, ROS mapping, bridge, and scenario integration suite.

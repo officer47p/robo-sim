@@ -9,6 +9,8 @@ LiDAR with optional debug visualization. It also includes a deliberately
 limited URDF scene importer and independently scheduled RGB camera sensors.
 An optional local bridge supports dependency-free Python programs and an
 external ROS 2 adapter without adding ROS dependencies to the simulator.
+Versioned scenarios can compose a world and robot into exact-duration,
+seeded, recorded, and process-isolated headless experiments.
 
 ## Requirements
 
@@ -76,6 +78,16 @@ python3 -m pip install -e python
 python3 examples/bridge/control_robot.py
 ```
 
+Run the recorded scenario example:
+
+```bash
+godot --headless --path . \
+  res://simulator/scenarios/scenario_runner.tscn \
+  -- \
+  --scenario res://examples/scenarios/obstacle_recording.json \
+  --output ./recordings
+```
+
 ## Verify
 
 Set `GODOT_BIN` if the executable is not named `godot` or `godot4`, then run:
@@ -89,8 +101,10 @@ See [Development](docs/development.md) for setup and troubleshooting, and
 
 ## Project status
 
-Phase 7 adds the versioned local bridge, Python SDK, and external ROS 2
-adapter. See [Python client](docs/python-client.md) for the scripting workflow,
+Phase 8 adds versioned scenarios, JSONL recordings, seeded reproducibility,
+and isolated headless batches. See [Scenarios](docs/scenarios.md) for the
+workflow and [Scenario format](docs/scenario-format.md) for the schema.
+See [Python client](docs/python-client.md) for interactive scripting,
 [ROS 2 bridge](docs/ros2-bridge.md) for ROS setup and mappings, and
 [Simulator bridge protocol](docs/bridge-protocol.md) for the wire contract.
 See

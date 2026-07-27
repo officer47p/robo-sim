@@ -48,6 +48,7 @@ The command fails fast and performs:
 8. LiDAR reference-geometry acceptance and representative ray-count benchmark.
 9. URDF parser, fixture, editor-resource, reimport, and example checks.
 10. A live Python-to-Godot TCP control, telemetry, single-step, and reset test.
+11. Two isolated, byte-identical scenario recordings plus invalid-input checks.
 
 The standard check does not require ROS. The ROS package is additionally built
 and linted in an official ROS 2 environment at the Phase 7 boundary.
@@ -182,6 +183,31 @@ godot --headless --path . res://tools/lidar_benchmark.tscn
 It measures 90-, 360-, and 1,440-ray scans against a bounded Jolt world and
 prints one `LIDAR_BENCHMARK_CASE` record per configuration. It validates ray
 and scan counts without imposing a machine-dependent throughput threshold.
+
+### Scenario acceptance
+
+Run one scenario directly:
+
+```bash
+godot --headless --path . \
+  res://simulator/scenarios/scenario_runner.tscn \
+  -- \
+  --scenario res://examples/scenarios/obstacle_recording.json \
+  --output /tmp/robo-sim-recordings
+```
+
+Run the isolated reproducibility batch:
+
+```bash
+GODOT_BIN=/absolute/path/to/godot \
+  python3 tools/run_scenario_batch.py \
+  --manifest examples/scenarios/reproducibility_batch.json \
+  --output /tmp/robo-sim-batch
+```
+
+The repository integration test parses both complete JSONL recordings,
+validates state and sensor counts and timestamps, requires byte equality, and
+confirms invalid configuration fails before `simulation_initialized`.
 
 ## CI
 
