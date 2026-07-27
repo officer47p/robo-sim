@@ -1,0 +1,53 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://examples/bridge/bridge_demo.gd" id="1_demo"]
+[ext_resource type="Script" path="res://simulator/core/simulation_kernel.gd" id="2_kernel"]
+[ext_resource type="PackedScene" path="res://simulator/robots/differential_drive_robot.tscn" id="3_robot"]
+[ext_resource type="Script" path="res://simulator/transport/simulator_bridge_server.gd" id="4_bridge"]
+
+[sub_resource type="BoxShape3D" id="Shape_floor"]
+size = Vector3(12, 0.1, 12)
+
+[sub_resource type="BoxShape3D" id="Shape_obstacle"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_obstacle"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_obstacle"]
+albedo_color = Color(0.9, 0.25, 0.08, 1)
+
+[node name="BridgeDemo" type="Node3D"]
+script = ExtResource("1_demo")
+
+[node name="SimulationKernel" type="Node" parent="."]
+process_physics_priority = -100
+script = ExtResource("2_kernel")
+auto_initialize = false
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+position = Vector3(0, -0.05, 0)
+shape = SubResource("Shape_floor")
+
+[node name="Obstacle" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.5, -2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle"]
+shape = SubResource("Shape_obstacle")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle"]
+material_override = SubResource("Material_obstacle")
+mesh = SubResource("Mesh_obstacle")
+
+[node name="DifferentialDriveRobot" parent="." instance=ExtResource("3_robot")]
+position = Vector3(0, 0.24, 1)
+
+[node name="SimulatorBridgeServer" type="Node" parent="."]
+script = ExtResource("4_bridge")
+auto_start = false
+kernel_path = NodePath("../SimulationKernel")
+robot_path = NodePath("../DifferentialDriveRobot")
+lidar_path = NodePath("../DifferentialDriveRobot/Sensors/Lidar")
+camera_path = NodePath("../DifferentialDriveRobot/Sensors/RgbCamera")

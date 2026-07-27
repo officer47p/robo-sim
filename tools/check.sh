@@ -93,6 +93,10 @@ run_godot_checked \
   --path "${PROJECT_ROOT}" \
   --script res://tests/unit/test_urdf_importer.gd
 
+printf '%s\n' "Running Python client unit tests..."
+PYTHONPATH="${PROJECT_ROOT}/python" \
+  python3 -m unittest discover -s "${PROJECT_ROOT}/python/tests" -v
+
 printf '%s\n' "Running bounded simulation integration tests..."
 run_godot_checked \
   --headless \
@@ -248,5 +252,10 @@ if [[ "${lidar_benchmark_output}" != *"LIDAR_BENCHMARK_OK"* ]]; then
   printf '%s\n' "LiDAR benchmark success marker was not emitted." >&2
   exit 1
 fi
+
+printf '%s\n' "Running Python-to-Godot bridge integration test..."
+PYTHONPATH="${PROJECT_ROOT}/python" \
+  GODOT_BIN="${GODOT_EXECUTABLE}" \
+  python3 "${PROJECT_ROOT}/tests/integration/bridge_tcp_integration.py"
 
 printf '%s\n' "All checks passed."
