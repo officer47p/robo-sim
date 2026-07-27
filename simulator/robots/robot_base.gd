@@ -15,6 +15,10 @@ func set_twist_command(_linear_velocity: float, _angular_velocity: float) -> Err
 	return ERR_UNAVAILABLE
 
 
+func set_joint_velocity_commands(_targets: Dictionary) -> Error:
+	return ERR_UNAVAILABLE
+
+
 func stop() -> void:
 	set_twist_command(0.0, 0.0)
 

@@ -71,6 +71,17 @@ func set_twist_command(linear_velocity: float, angular_velocity: float) -> void:
 	_right_actuator.set_velocity_command(wheel_commands.y)
 
 
+func set_wheel_velocity_commands(left_velocity: float, right_velocity: float) -> void:
+	_left_actuator.set_velocity_command(left_velocity)
+	_right_actuator.set_velocity_command(right_velocity)
+	var chassis_twist := _kinematics.chassis_twist(
+		_left_actuator.target_velocity,
+		_right_actuator.target_velocity,
+	)
+	linear_command = chassis_twist.x
+	angular_command = chassis_twist.y
+
+
 func simulation_initialize(_context: Dictionary) -> void:
 	set_twist_command(0.0, 0.0)
 

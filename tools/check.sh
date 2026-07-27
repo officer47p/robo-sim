@@ -87,6 +87,10 @@ run_godot_checked \
 run_godot_checked \
   --headless \
   --path "${PROJECT_ROOT}" \
+  --script res://tests/unit/test_bridge_protocol.gd
+run_godot_checked \
+  --headless \
+  --path "${PROJECT_ROOT}" \
   --script res://tests/unit/test_urdf_importer.gd
 
 printf '%s\n' "Running bounded simulation integration tests..."

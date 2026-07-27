@@ -42,6 +42,33 @@ func set_twist_command(linear_velocity: float, angular_velocity: float) -> Error
 	return OK
 
 
+func set_joint_velocity_commands(targets: Dictionary) -> Error:
+	if not is_instance_valid(drive_controller) or targets.is_empty():
+		return ERR_INVALID_PARAMETER
+
+	var supported_names := ["left_wheel_joint", "right_wheel_joint"]
+	for target_name: Variant in targets:
+		if target_name not in supported_names:
+			return ERR_DOES_NOT_EXIST
+		var value: Variant = targets[target_name]
+		if (
+			typeof(value) not in [TYPE_INT, TYPE_FLOAT]
+			or is_nan(float(value))
+			or is_inf(float(value))
+		):
+			return ERR_INVALID_PARAMETER
+
+	var wheel_state := drive_controller.get_wheel_state()
+	var left_target: float = wheel_state["left"]["actuator"]["target_velocity"]
+	var right_target: float = wheel_state["right"]["actuator"]["target_velocity"]
+	if targets.has("left_wheel_joint"):
+		left_target = float(targets["left_wheel_joint"])
+	if targets.has("right_wheel_joint"):
+		right_target = float(targets["right_wheel_joint"])
+	drive_controller.set_wheel_velocity_commands(left_target, right_target)
+	return OK
+
+
 func apply_drive_velocity(linear_speed: float, angular_speed: float) -> void:
 	var forward := -global_transform.basis.z.normalized()
 	linear_velocity = Vector3(
