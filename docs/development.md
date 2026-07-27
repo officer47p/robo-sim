@@ -19,8 +19,8 @@ clean-checkout CI run. The project does not currently publish export builds.
 3. Open `project.godot` once to import project resources.
 4. Press **F6** in the editor or run `godot --path .`.
 
-The project has no addon, package-manager, ROS, or native compiler dependency
-in Phase 0.
+The Godot simulator has no addon, package-manager, ROS, or native compiler
+dependency. Python and ROS 2 are optional external clients.
 
 ## Repository checks
 
@@ -40,13 +40,17 @@ The command fails fast and performs:
 
 1. Engine version validation.
 2. Project import and GDScript static parsing.
-3. Foundation, simulation-kernel, CLI, differential-drive, and sensor unit tests.
+3. Foundation, kernel, CLI, robot, sensor, protocol, and Python unit tests.
 4. Bounded real-time and fast simulation checks.
 5. Main-scene headless smoke testing with a bounded exit.
 6. A two-cycle Jolt differential-drive motion smoke test.
 7. An integrated encoder, joint-state, pose, IMU, and contact smoke test.
 8. LiDAR reference-geometry acceptance and representative ray-count benchmark.
 9. URDF parser, fixture, editor-resource, reimport, and example checks.
+10. A live Python-to-Godot TCP control, telemetry, single-step, and reset test.
+
+The standard check does not require ROS. The ROS package is additionally built
+and linted in an official ROS 2 environment at the Phase 7 boundary.
 
 The GDScript warning policy is configured in `project.godot`. Formatting is
 configured in `.editorconfig`: GDScript uses tabs, structured data and shell

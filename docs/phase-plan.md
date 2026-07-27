@@ -212,18 +212,37 @@ Phase 7 must not begin until every Phase 6 acceptance criterion passes.
 
 ## Phase 7 — ROS 2 bridge
 
-Status: In progress (2026-07-26)
+Status: Complete (2026-07-26)
 
 - [x] Review Phase 7 scope, simulator control/state APIs, and local ROS tooling.
 - [x] Define the versioned external bridge and coordinate-conversion architecture.
-- [ ] Add deterministic protocol, conversion, and command-dispatch tests.
-- [ ] Implement the loopback bridge server and dependency-free Python client.
-- [ ] Publish clock, transforms, joint state, odometry, LiDAR, and camera data.
-- [ ] Subscribe to differential-drive and supported joint-velocity commands.
-- [ ] Add reset, pause/resume, and single-step services.
-- [ ] Verify transport reset behavior and Python-driven robot motion.
-- [ ] Validate the optional ROS 2 package in a supported environment.
-- [ ] Document setup, APIs, ROS mappings, security, and actuator limitations.
-- [ ] Complete focused commits and the Phase 7 acceptance report.
+- [x] Add deterministic protocol, conversion, and command-dispatch tests.
+- [x] Implement the loopback bridge server and dependency-free Python client.
+- [x] Publish clock, transforms, joint state, odometry, LiDAR, and camera data.
+- [x] Subscribe to differential-drive and supported joint-velocity commands.
+- [x] Add reset, pause/resume, and single-step services.
+- [x] Verify transport reset behavior and Python-driven robot motion.
+- [x] Validate the optional ROS 2 package in a supported environment.
+- [x] Document setup, APIs, ROS mappings, security, and actuator limitations.
+- [x] Complete focused commits and the Phase 7 acceptance report.
 
 Phase 8 must not begin until every Phase 7 acceptance criterion passes.
+
+### Acceptance result
+
+- ROS time: Passed with `/clock` sourced from completed simulator steps.
+- Teleoperation: Passed with a standard ROS `Twist` publisher driving the
+  native differential-drive robot.
+- RViz data paths: Passed for TF, odometry, and physics-raycast LiDAR.
+- State reset: Passed with zero time, restored pose, incremented epoch, no
+  stale Python events, and preserved running/paused state.
+- ROS independence: Passed; the complete Godot and Python bridge suite runs
+  without ROS installed.
+- Camera mapping: Passed through protocol and ROS conversion coverage; native
+  headless mode intentionally publishes no fabricated RGB frames.
+- ROS environment: The package built, tested, imported, and passed
+  `ament_flake8`/`ament_pep257` in the official ROS 2 Lyrical base image.
+- Live ROS smoke test: Passed for graph discovery, clock, odometry, TF, LiDAR,
+  `/cmd_vel`, pause, single-step, and reset.
+- Automated coverage: Passed with 55 bridge-protocol assertions, five Python
+  client tests, four ROS mapping tests, and the complete Godot 4.6.1 suite.

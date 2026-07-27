@@ -1,8 +1,9 @@
 # Known limitations
 
-Phase 6 provides deterministic simulation timing, one native
+Phase 7 provides deterministic simulation timing, one native
 differential-drive robot, core sensors, planar physics-raycast LiDAR, and a
-scoped URDF scene importer with independently scheduled RGB cameras.
+scoped URDF scene importer with independently scheduled RGB cameras, Python
+control, and an optional external ROS 2 adapter.
 
 - URDF import supports a single open link tree with fixed, revolute,
   continuous, and prismatic joints. Closed chains and soft bodies are rejected.
@@ -15,7 +16,7 @@ scoped URDF scene importer with independently scheduled RGB cameras.
   inertial frames produce warnings.
 - `package://` mesh paths require explicit package-root mappings. External mesh
   paths that escape the project are rejected.
-- No scenario format, recording, or batch execution is available.
+- No versioned scenario format, recording, or batch execution is available.
 - Native `--headless` mode disables Godot rendering, so RGB cameras allocate no
   viewport and publish no pixel frames in that mode.
 - Approximate depth camera output is not implemented. The Compatibility
@@ -25,7 +26,17 @@ scoped URDF scene importer with independently scheduled RGB cameras.
 - RGB frame delivery is deferred outside physics callbacks, but GPU-to-CPU
   image readback can still add main-thread latency at high resolutions or
   rates.
-- No ROS 2 or other external transport is implemented.
+- Bridge version 1 is a local newline-delimited JSON protocol. Image base64
+  encoding is not suitable for high-throughput synthetic data.
+- The bridge has no authentication, encryption, authorization, rate limiting,
+  reconnection, or hostile-network hardening. Its supported deployment is a
+  trusted loopback interface only.
+- The Python and ROS clients are synchronous and currently control one native
+  robot per bridge connection.
+- ROS 2 Lyrical is the primary validated distribution and Jazzy is supported
+  by policy. Other distributions are untested.
+- The ROS package consumes the separately installed `robo-sim-client`; it is
+  not yet published to a package registry.
 - Differential-drive wheels have visual and collision geometry, but they are
   not connected by physical hinge joints or torque motors. The controller
   applies the wheel-derived chassis velocity to a Jolt `RigidBody3D`.
@@ -65,4 +76,5 @@ scoped URDF scene importer with independently scheduled RGB cameras.
 - Jolt and Godot's real-time rigid-body pipeline are not intended to reproduce
   a high-fidelity engineering dynamics solver.
 
-The next recommended milestone is Phase 7: an optional external ROS 2 bridge.
+The next recommended milestone is Phase 8: versioned scenarios, recordings,
+and reproducible headless batches.

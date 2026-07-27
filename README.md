@@ -7,11 +7,13 @@ programmatic and keyboard control, reset support, repeatable headless motion
 tests, simulation-timed core sensors, and configurable planar physics-raycast
 LiDAR with optional debug visualization. It also includes a deliberately
 limited URDF scene importer and independently scheduled RGB camera sensors.
-ROS 2 integration is intentionally not implemented yet.
+An optional local bridge supports dependency-free Python programs and an
+external ROS 2 adapter without adding ROS dependencies to the simulator.
 
 ## Requirements
 
 - Godot 4.6.1 (standard build)
+- Python 3.10+ for the optional Python client
 - macOS 13+, Ubuntu 22.04+, or Windows 11
 - Bash for the repository check command (Git Bash or WSL on Windows)
 
@@ -66,6 +68,14 @@ Run the independent RGB camera demonstration:
 godot --path . res://examples/camera_sensors/camera_sensors.tscn
 ```
 
+Run the bridge scene and then control it from another terminal:
+
+```bash
+godot --path . res://examples/bridge/bridge_demo.tscn
+python3 -m pip install -e python
+python3 examples/bridge/control_robot.py
+```
+
 ## Verify
 
 Set `GODOT_BIN` if the executable is not named `godot` or `godot4`, then run:
@@ -79,8 +89,11 @@ See [Development](docs/development.md) for setup and troubleshooting, and
 
 ## Project status
 
-Phase 6 adds independently scheduled RGB cameras with on-demand viewport
-rendering and deferred frame delivery. See
+Phase 7 adds the versioned local bridge, Python SDK, and external ROS 2
+adapter. See [Python client](docs/python-client.md) for the scripting workflow,
+[ROS 2 bridge](docs/ros2-bridge.md) for ROS setup and mappings, and
+[Simulator bridge protocol](docs/bridge-protocol.md) for the wire contract.
+See
 [Differential drive](docs/differential-drive.md) for its configuration and
 control contract, [Sensors](docs/sensors.md) for shared measurements,
 [Physics-raycast LiDAR](docs/lidar.md) for scan geometry and benchmarks,

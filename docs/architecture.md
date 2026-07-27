@@ -118,6 +118,8 @@ addons/                  editor plugins and importers
 assets/                  small redistributable assets
 docs/                    architecture, decisions, and development guidance
 examples/                runnable scenes
+python/                  dependency-free external client SDK
+ros2/                    optional external ROS 2 packages
 simulator/               runtime implementation
 tests/                   unit, integration, and fixture data
 tools/                   developer and CI commands
