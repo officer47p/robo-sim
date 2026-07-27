@@ -246,3 +246,20 @@ Phase 8 must not begin until every Phase 7 acceptance criterion passes.
   `/cmd_vel`, pause, single-step, and reset.
 - Automated coverage: Passed with 55 bridge-protocol assertions, five Python
   client tests, four ROS mapping tests, and the complete Godot 4.6.1 suite.
+
+## Phase 8 — Scenarios and reproducibility
+
+Status: In progress (2026-07-27)
+
+- [x] Review Phase 8 scope and existing kernel, sensor, CLI, and scene APIs.
+- [x] Define versioned JSON scenarios, JSONL recordings, and process-isolated batches.
+- [ ] Add deterministic schema, validation, encoding, and CLI tests.
+- [ ] Implement world selection, robot placement, physics, seed, and sensor configuration.
+- [ ] Record normalized configuration, timestamped robot state, and sensor output.
+- [ ] Add exact-duration headless scenario execution.
+- [ ] Add process-isolated batch execution.
+- [ ] Add valid, invalid, and reproducibility fixtures.
+- [ ] Document usage, output, security, performance, and supported scope.
+- [ ] Complete focused commits and the Phase 8 acceptance report.
+
+Phase 9 must not begin until every Phase 8 acceptance criterion passes.

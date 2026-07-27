@@ -135,6 +135,7 @@ tools/                   developer and CI commands
 - [ADR-0006: Maintain a scoped internal URDF importer](adr/0006-maintain-a-scoped-internal-urdf-importer.md)
 - [ADR-0007: Use on-demand SubViewports for RGB cameras](adr/0007-use-on-demand-subviewports-for-cameras.md)
 - [ADR-0008: Use an external versioned bridge for Python and ROS 2](adr/0008-use-an-external-versioned-bridge.md)
+- [ADR-0009: Use versioned JSON scenarios and JSONL recordings](adr/0009-use-versioned-json-scenarios-and-jsonl-recordings.md)
 
 New decisions that materially constrain future implementation should be
 recorded under `docs/adr/`.
