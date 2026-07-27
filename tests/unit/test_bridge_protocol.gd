@@ -200,13 +200,23 @@ func _test_lifecycle_and_reset_epoch() -> void:
 	_expect_equal(reset["result"]["reset_epoch"], 1, "reset should advance epoch")
 	_expect_equal(reset["result"]["clock"]["step_count"], 0, "reset step count")
 	_expect_approx(reset["result"]["clock"]["simulation_time"], 0.0, "reset simulation time")
+	_expect_equal(reset["result"]["clock"]["state"], "paused", "reset should preserve pause state")
 	_expect_vector_approx(robot.global_position, Vector3.ZERO, "reset should restore robot pose")
 
-	var resume_while_stopped := protocol.handle_request(
+	var resume_after_reset := protocol.handle_request(
 		{"args": {}, "id": 11, "op": "resume", "version": 1}
 	)
-	_expect_error(resume_while_stopped, "invalid_state", "stopped clock cannot resume")
-	_expect_true(kernel.start_simulation(), "fixture can restart after reset")
+	_expect_true(resume_after_reset["ok"], "paused reset should remain resumable")
+	var second_reset := protocol.handle_request(
+		{"args": {}, "id": 12, "op": "reset", "version": 1}
+	)
+	_expect_true(second_reset["ok"], "running simulation should reset")
+	_expect_equal(second_reset["result"]["reset_epoch"], 2, "second reset epoch")
+	_expect_equal(
+		second_reset["result"]["clock"]["state"],
+		"running",
+		"reset should preserve running state",
+	)
 	var second_pause := protocol.handle_request(
 		{"args": {}, "id": 12, "op": "pause", "version": 1}
 	)

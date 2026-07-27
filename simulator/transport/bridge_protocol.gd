@@ -72,8 +72,16 @@ func handle_request(request: Variant) -> Dictionary:
 				return _invalid_state(request_id, "simulation must be paused")
 			return _success_response(request_id, {"clock": _clock_dictionary()})
 		"reset":
+			var previous_state := _kernel.clock.state
 			if not _kernel.reset_simulation():
 				return _invalid_state(request_id, "simulation must be initialized")
+			if previous_state in [
+				SimulationClock.State.RUNNING,
+				SimulationClock.State.PAUSED,
+			]:
+				_kernel.start_simulation()
+			if previous_state == SimulationClock.State.PAUSED:
+				_kernel.pause_simulation()
 			reset_epoch += 1
 			return _success_response(request_id, snapshot())
 		"single_step":

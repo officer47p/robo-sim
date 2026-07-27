@@ -102,8 +102,9 @@ MVP transport and not a high-throughput synthetic-data interface.
 ## Lifecycle semantics
 
 Reset increments `reset_epoch`, restores registered scene state, resets sensor
-schedules, and returns simulation time and step count to zero. Clients must
-discard cached state from older epochs.
+schedules, returns simulation time and step count to zero, and preserves the
+previous running or paused lifecycle state. Clients must discard cached state
+from older epochs.
 
 `single_step` is accepted only while paused. Godot completes the physics step
 on the next physics tick, then emits a `clock` event. Synchronous clients wait

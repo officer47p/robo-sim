@@ -109,6 +109,8 @@ def run_integration() -> None:
                 raise AssertionError("reset epoch did not advance")
             if reset["clock"]["step_count"] != 0 or reset["clock"]["simulation_time"] != 0.0:
                 raise AssertionError("reset did not restore zero simulation time")
+            if reset["clock"]["state"] != "paused":
+                raise AssertionError("reset did not preserve the paused state")
             reset_translation = reset["robot"]["pose"]["translation"]
             authored_translation = [-1.0, 0.0, 0.24]
             if not all(
