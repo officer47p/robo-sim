@@ -11,6 +11,9 @@
 .DS_Store
 .idea/
 .vscode/
+__pycache__/
+*.egg-info/
+*.py[cod]
 
 # Logs, coverage, and local environment files
 *.log
